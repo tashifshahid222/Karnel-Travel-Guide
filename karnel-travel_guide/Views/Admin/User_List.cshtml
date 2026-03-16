@@ -1,0 +1,84 @@
+﻿@model IEnumerable<karnel_travel_guide.Models.User>
+@{
+    ViewData["Title"] = "User List";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/list-style.css">
+}
+
+<h1>User List</h1>
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">@TempData["success"]</div>
+}
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger">@TempData["error"]</div>
+}
+
+<div class="table-scroll-wrapper">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>User Type</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center">No users found.</td></tr>
+            }
+            @{
+                int serial = 1;
+            }
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@(serial++)</td>  @* This will show 1,2,3,... *@
+                    <td>@user.Username</td>
+                    <td>@user.Email</td>
+                    <td>
+                        <span class="badge @(user.User_Type == "Admin" ? "badge-danger" : "badge-success")">
+                            @user.User_Type
+                        </span>
+                    </td>
+                    <td>@user.CreatedAt.ToString("dd MMM yyyy, HH:mm:ss")</td>
+                    <td>@user.UpdatedAt.ToString("dd MMM yyyy, HH:mm:ss")</td>
+                    <td class="action">
+                        @if (user.User_Type != "Admin")
+                        {
+                            <a asp-action="User_Edit"
+                               asp-route-id="@user.User_id"
+                               class="edit">Edit</a>
+
+                            <form asp-action="User_Delete" method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete @user.Username?');">
+                                <input type="hidden" name="id" value="@user.User_id" />
+                                <button type="submit" class="delete">Delete</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        const slider = document.querySelector('.table-scroll-wrapper');
+        let isDown = false, startX, scrollLeft;
+        slider.addEventListener('mousedown', (e) => { isDown = true; slider.classList.add('active'); startX = e.pageX - slider.offsetLeft; scrollLeft = slider.scrollLeft; });
+        slider.addEventListener('mouseleave', () => { isDown = false; slider.classList.remove('active'); });
+        slider.addEventListener('mouseup', () => { isDown = false; slider.classList.remove('active'); });
+        slider.addEventListener('mousemove', (e) => { if (!isDown) return; e.preventDefault(); const x = e.pageX - slider.offsetLeft; slider.scrollLeft = scrollLeft - (x - startX) * 2; });
+    </script>
+}

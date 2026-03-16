@@ -1,0 +1,84 @@
+﻿@model karnel_travel_guide.Models.User
+@{
+    ViewData["Title"] = "Login";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/login-register.css" />
+}
+
+<!-- Auth Section - Centered between navbar and footer -->
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Auth Header -->
+            <div class="auth-header">
+                <h1>Login</h1>
+                <p>Access your travel account</p>
+            </div>
+
+            <!-- Auth Form -->
+            <div class="auth-form-wrapper">
+                <form asp-action="Login" class="auth-form">
+                    <!-- Validation Summary -->
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label asp-for="Email" class="control-label">Email Address</label>
+                        <input asp-for="Email" class="form-control" type="email" placeholder="Enter your email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label asp-for="Password" class="control-label">Password</label>
+                        <input asp-for="Password" class="form-control" type="password" placeholder="Enter your password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <!-- Error Message -->
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger text-center">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <button type="submit" class="btn btn-submit">Login</button>
+
+                    <!-- Auth Footer -->
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a asp-controller="Account" asp-action="Register">Create one now</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Password field visibility toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordField = document.querySelector('input[asp-for="Password"]');
+            if (passwordField) {
+                const eyeIcon = document.createElement('i');
+                eyeIcon.className = 'fas fa-eye form-icon';
+                eyeIcon.style.cursor = 'pointer';
+                eyeIcon.addEventListener('click', function() {
+                    if (passwordField.type === 'password') {
+                        passwordField.type = 'text';
+                        eyeIcon.className = 'fas fa-eye-slash form-icon';
+                    } else {
+                        passwordField.type = 'password';
+                        eyeIcon.className = 'fas fa-eye form-icon';
+                    }
+                });
+                passwordField.parentElement.appendChild(eyeIcon);
+            }
+        });
+    </script>
+}

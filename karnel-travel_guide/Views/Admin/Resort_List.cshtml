@@ -1,0 +1,133 @@
+﻿@model IEnumerable<karnel_travel_guide.Models.Resort>
+@{
+    ViewData["Title"] = "Resort List";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/list-style.css">
+}
+
+<h1>Resort List</h1>
+
+<p>
+    <a asp-controller="Admin" asp-action="Resort" class="btn btn-primary">Create New</a>
+</p>
+
+<div class="table-scroll-wrapper">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Main Image</th>
+                <th>@Html.DisplayNameFor(m => m.Resort_Name)</th>
+                <th>@Html.DisplayNameFor(m => m.Category)</th>
+                <th>@Html.DisplayNameFor(m => m.Location)</th>
+                <th>@Html.DisplayNameFor(m => m.Rating)</th>
+                <th>@Html.DisplayNameFor(m => m.Resort_Description)</th>
+                <th>@Html.DisplayNameFor(m => m.Price)</th>
+                <th>Room Type</th>
+                <th>Max Guests</th>
+                <th>Bed Type</th>
+                <th>Room Size</th>
+                <th>Status</th>
+                <th>@Html.DisplayNameFor(m => m.CreatedAt)</th>
+                <th>@Html.DisplayNameFor(m => m.UpdatedAt)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int serial = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(serial++)</td>
+
+                    <!-- Main Image -->
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.MainImage_Url))
+                        {
+                            <img src="@item.MainImage_Url" alt="@item.Resort_Name"
+                                 width="120" height="90"
+                                 style="object-fit:cover; border-radius:6px;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Image</span>
+                        }
+                    </td>
+
+                    <td>@item.Resort_Name</td>
+                    <td>@item.Category</td>
+                    <td>@item.Location</td>
+                    <td>@item.Rating ⭐</td>
+
+                    <!-- Short Description -->
+                    <td>
+                        @{
+                            var words = item.Resort_Description?.Split(' ').Take(10);
+                            var shortDesc = words != null ? string.Join(" ", words) : "";
+                        }
+                        @shortDesc
+                        @if (item.Resort_Description?.Split(' ').Length > 10)
+                        {
+                            <span>...</span>
+                        }
+                    </td>
+
+                    <td>$. @item.Price.ToString("0.00")</td>
+                    <td>@item.RoomType</td>
+                    <td>@item.MaxGuests Guests</td>
+                    <td>@item.BedType</td>
+                    <td>@item.RoomSizeM2 sqm</td>
+                    <!-- Status Badge -->
+                    <td>
+                        @switch (item.Status)
+                        {
+                            case "Active":
+                                <span class="badge-status badge-active">Active</span>
+                                break;
+                            case "Inactive":
+                                <span class="badge-status badge-inactive">Inactive</span>
+                                break;
+                            default:
+                                <span class="badge-status badge-pending">@item.Status</span>
+                                break;
+                        }
+                    </td>
+
+                    <td>@item.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                    <td>@item.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+
+                    <td class="action">
+                        <a asp-action="Resort_Edit" asp-route-id="@item.Id" class="edit">Edit</a>
+                        <a asp-action="Resort_Detail" asp-route-id="@item.Id" class="details">Details</a>
+                        <form asp-action="Resort_Delete" method="post" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to delete @item.Resort_Name?');">
+                            <input type="hidden" name="Id" value="@item.Id" />
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="17" class="text-center text-muted py-4">No resorts found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        const slider = document.querySelector('.table-scroll-wrapper');
+        let isDown = false, startX, scrollLeft;
+        slider.addEventListener('mousedown', (e) => { isDown = true; slider.classList.add('active'); startX = e.pageX - slider.offsetLeft; scrollLeft = slider.scrollLeft; });
+        slider.addEventListener('mouseleave', () => { isDown = false; slider.classList.remove('active'); });
+        slider.addEventListener('mouseup', () => { isDown = false; slider.classList.remove('active'); });
+        slider.addEventListener('mousemove', (e) => { if (!isDown) return; e.preventDefault(); const x = e.pageX - slider.offsetLeft; slider.scrollLeft = scrollLeft - (x - startX) * 2; });
+    </script>
+}

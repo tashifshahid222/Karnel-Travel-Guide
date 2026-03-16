@@ -1,0 +1,265 @@
+﻿@model karnel_travel_guide.Models.Destination
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/destination-detail.css" />
+}
+
+@{
+    var heroImage = !string.IsNullOrEmpty(Model.MainImage_Url)
+        ? Model.MainImage_Url
+        : (!string.IsNullOrEmpty(Model.Destination_Images_Urls)
+            ? Model.Destination_Images_Urls.Split(',')[0].Trim()
+            : "");
+}
+
+<!-- HERO SECTION -->
+<section class="hero-wrap hero-wrap-2 js-fullheight"
+         style="background-image: url('@Url.Content(heroImage)');">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+            <div class="col-md-9 ftco-animate pb-5 text-center">
+                <p class="breadcrumbs">
+                    <span class="mr-2">
+                        <a asp-controller="Home" asp-action="Index">
+                            Home <i class="fa fa-chevron-right"></i>
+                        </a>
+                    </span>
+                    <span class="mr-2">
+                        <a asp-controller="Destination" asp-action="Index">
+                            Destinations <i class="fa fa-chevron-right"></i>
+                        </a>
+                    </span>
+                    <span>@Model.Destination_Name</span>
+                </p>
+                <h1 class="mb-0 bread">@Model.Destination_Name</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="ftco-section">
+    <div class="container">
+        <div class="row">
+
+            <!-- LEFT -->
+            <div class="col-lg-8">
+
+                <!-- Main Image -->
+                <div class="ftco-animate">
+                    <img src="@Url.Content(heroImage)"
+                         alt="@Model.Destination_Name"
+                         class="main-image" />
+                </div>
+
+                <!-- About -->
+                <div class="ftco-animate mb-4">
+                    <h2 class="mb-3">About @Model.Destination_Name</h2>
+                    <p>@Model.Description</p>
+                </div>
+
+                <!-- Photo Gallery -->
+                @if (!string.IsNullOrEmpty(Model.Destination_Images_Urls))
+                {
+                    <div class="ftco-animate mb-4">
+                        <h2 class="mb-4">Photo Gallery</h2>
+                        <div class="row">
+                            @foreach (var img in Model.Destination_Images_Urls.Split(','))
+                            {
+                                var trimmedImg = img.Trim();
+                                if (!string.IsNullOrEmpty(trimmedImg))
+                                {
+                                    <div class="col-md-6">
+                                        <div class="gallery-item">
+                                            <a href="@Url.Content(trimmedImg)" class="image-popup">
+                                                <img src="@Url.Content(trimmedImg)" alt="@Model.Destination_Name" />
+                                            </a>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                }
+
+                <!-- Pending Warning -->
+                @if (Model.Status == "Pending")
+                {
+                    <div style="background:#fff3cd; border-left:4px solid #f39c12; padding:15px; border-radius:5px; margin-bottom:20px;">
+                        <i class="fa fa-exclamation-triangle" style="color:#f39c12;"></i>
+                        <strong style="color:#856404;"> This destination is currently pending review.</strong>
+                        Booking may not be available yet.
+                    </div>
+                }
+
+            </div>
+
+            <!-- RIGHT: Sidebar -->
+            <div class="col-lg-4">
+                <div class="booking-sidebar">
+
+                    <!-- Price + Buttons -->
+                    <div class="info-box ftco-animate">
+                        <div class="price-tag">
+                            $@Model.Price
+                            <small>per person</small>
+                        </div>
+                        @if (Model.Status == "Active")
+                        {
+                            <button class="btn btn-primary btn-block btn-lg mb-2">
+                                <i class="fa fa-check-circle"></i> Book Now
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary btn-block btn-lg mb-2" disabled>
+                                <i class="fa fa-clock-o"></i> Not Available Yet
+                            </button>
+                        }
+                        <a asp-controller="Home" asp-action="Contact"
+                           class="btn btn-outline-primary btn-block">
+                            <i class="fa fa-phone"></i> Contact Us
+                        </a>
+                    </div>
+
+                    <!-- Quick Information -->
+                    <div class="info-box ftco-animate">
+                        <h3><i class="fa fa-info-circle"></i> Quick Information</h3>
+                        <ul>
+                            <li><i class="fa fa-map-marker"></i> <strong>Location:</strong> @Model.Location</li>
+                            <li><i class="fa fa-globe"></i> <strong>Province:</strong> @Model.Province</li>
+                            <li>
+                                <i class="fa fa-clock"></i>
+                                <strong>Duration:</strong> @Model.Duration
+                            </li>
+                            <li><i class="fa fa-calendar"></i> <strong>Days:</strong> @Model.Days Days</li>
+                            <li><i class="fa fa-users"></i> <strong>Group Size:</strong> @Model.GroupSize</li>
+                            <li><i class="fa fa-language"></i> <strong>Language:</strong> @Model.Language</li>
+                            <li><i class="fa fa-car"></i> <strong>Transport:</strong> @Model.Transport</li>
+                            <li>
+                                <i class="fa fa-flag"></i> <strong>Status:</strong>
+                                @if (Model.Status == "Active")
+                                {
+                                    <span style="color:green; font-weight:600;">✔ Active</span>
+                                }
+                                else if (Model.Status == "Pending")
+                                {
+                                    <span style="color:#f39c12; font-weight:600;">⏳ Pending</span>
+                                }
+                                else
+                                {
+                                    <span style="color:red; font-weight:600;">✘ Inactive</span>
+                                }
+                            </li>
+                            @* @if (Model.IsFeatured)
+                            {
+                                <li>
+                                    <i class="fa fa-star" style="color:#f39c12;"></i>
+                                    <strong>Featured:</strong>
+                                    <span style="color:#f39c12; font-weight:600;">⭐ Yes</span>
+                                </li>
+                            } *@
+                        </ul>
+                    </div>
+
+                    <!-- ✅ Listing Info BOX REMOVED -->
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ✅ SIMILAR DESTINATIONS — 3 cards (col-md-4) -->
+        <div class="container mt-5">
+            <div class="row mb-4">
+                <div class="col-md-12 ftco-animate">
+                    <h2 class="mb-4">Similar Destinations You Might Like</h2>
+                </div>
+            </div>
+
+            <div class="row">
+                @if (ViewBag.SimilarDestinations != null &&
+                                ((List<karnel_travel_guide.Models.Destination>)ViewBag.SimilarDestinations).Count > 0)
+                {
+                    int cardCount = 0;
+                    foreach (var similar in (List<karnel_travel_guide.Models.Destination>)ViewBag.SimilarDestinations)
+                    {
+                        if (cardCount >= 3) break;
+
+                        var simImage = !string.IsNullOrEmpty(similar.MainImage_Url)
+                        ? similar.MainImage_Url
+                        : (!string.IsNullOrEmpty(similar.Destination_Images_Urls)
+                        ? similar.Destination_Images_Urls.Split(',')[0].Trim()
+                        : "");
+
+                        <div class="col-md-4 ftco-animate mb-4">
+                            <div class="project-wrap">
+                                <a asp-controller="Destination" asp-action="Details"
+                                   asp-route-id="@similar.Id"
+                                   class="img"
+                                   style="background-image: url('@Url.Content(simImage)'); position:relative;">
+
+                                    <span class="price">$@similar.Price/person</span>
+
+                                    @* ✅ Pending badge *@
+                                    @if (similar.Status == "Pending")
+                                    {
+                                        <span style="position:absolute; top:5px; right:5px;
+                                                        background:#f39c12; color:#fff;
+                                                        padding:4px 8px; border-radius:4px;
+                                                        font-size:12px; font-weight:600;
+                                                        z-index:10;">
+                                            ⏳ Pending
+                                        </span>
+                                    }
+                                </a>
+
+                                <div class="text p-4">
+                                    <span class="days">@similar.Days Days Tour</span>
+                                    <h3>
+                                        <a asp-controller="Destination" asp-action="Details"
+                                           asp-route-id="@similar.Id">
+                                            @similar.Destination_Name
+                                        </a>
+                                    </h3>
+                                    <p class="location">
+                                        <span class="fa fa-map-marker"></span> @similar.Location
+                                    </p>
+                                    <p class="mb-0">
+                                        <a asp-controller="Destination" asp-action="Details"
+                                           asp-route-id="@similar.Id"
+                                           class="btn btn-primary"
+                                           style="width:100%; height:45px; line-height:30px;">
+                                            View Details
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        cardCount++;
+                    }
+                }
+                else
+                {
+                    <div class="col-md-12">
+                        <p class="text-muted">No similar destinations found.</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.image-popup').magnificPopup({
+                type: 'image',
+                gallery: { enabled: true }
+            });
+        });
+    </script>
+}

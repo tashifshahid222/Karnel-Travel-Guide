@@ -1,0 +1,342 @@
+﻿@model karnel_travel_guide.Models.SearchResultsViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var vm = Model ?? new karnel_travel_guide.Models.SearchResultsViewModel();
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/search.css" />
+}
+
+<!-- Search Container -->
+<div class="search-container">
+    <div class="search-wrapper fade-in-up">
+        <div class="search-header">
+            <h1>Find Your Perfect <span class="highlight">Experience</span></h1>
+            <p>Search across all our destinations, hotels, restaurants, and resorts</p>
+        </div>
+        <div class="search-box">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" class="search-input"
+                       placeholder="Search destinations, hotels, restaurants..."
+                       value="@vm.Query">
+                <button class="search-btn" onclick="doSearch()">Search</button>
+            </div>
+        </div>
+        <div class="filter-tabs">
+            <div class="filter-tab @(vm.ActiveFilter == "all" ? "active" : "")" data-filter="all">
+                <i class="fas fa-search"></i><span>All</span>
+            </div>
+            <div class="filter-tab @(vm.ActiveFilter == "destinations" ? "active" : "")" data-filter="destinations">
+                <i class="fas fa-map-marker-alt"></i><span>Destinations</span>
+            </div>
+            <div class="filter-tab @(vm.ActiveFilter == "hotels" ? "active" : "")" data-filter="hotels">
+                <i class="fas fa-hotel"></i><span>Hotels</span>
+            </div>
+            <div class="filter-tab @(vm.ActiveFilter == "restaurants" ? "active" : "")" data-filter="restaurants">
+                <i class="fas fa-utensils"></i><span>Restaurants</span>
+            </div>
+            <div class="filter-tab @(vm.ActiveFilter == "resorts" ? "active" : "")" data-filter="resorts">
+                <i class="fas fa-umbrella-beach"></i><span>Resorts</span>
+            </div>
+        </div>
+
+        @if (!vm.SearchPerformed)
+        {
+            <div class="popular-searches">
+                <h3>Popular Searches</h3>
+                <div class="search-tags">
+                    <a href="#" class="search-tag" onclick="setSearch('Lahore'); return false;">Lahore</a>
+                    <a href="#" class="search-tag" onclick="setSearch('Karachi'); return false;">Karachi</a>
+                    <a href="#" class="search-tag" onclick="setSearch('Islamabad'); return false;">Islamabad</a>
+                    <a href="#" class="search-tag" onclick="setSearch('Murree'); return false;">Murree</a>
+                    <a href="#" class="search-tag" onclick="setSearch('Swat'); return false;">Swat</a>
+                    <a href="#" class="search-tag" onclick="setSearch('Hunza'); return false;">Hunza</a>
+                    <a href="#" class="search-tag" onclick="setSearch('Luxury'); return false;">Luxury</a>
+                    <a href="#" class="search-tag" onclick="setSearch('Beach'); return false;">Beach</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@* ===== RESULTS SECTION ===== *@
+@if (vm.SearchPerformed)
+{
+    <div class="results-section">
+        <div class="container">
+
+            @* Results count + filter tabs *@
+            <div class="result-filter-tabs">
+                <a href="/Search/Go?query=@Uri.EscapeDataString(vm.Query)&filter=all"
+                   class="rtab @(vm.ActiveFilter == "all" ? "active" : "")">
+                    <i class="fas fa-search"></i> All
+                    <span class="count-badge">@vm.TotalResults</span>
+                </a>
+                @if (vm.Destinations.Count > 0 || vm.ActiveFilter == "destinations")
+                {
+                    <a href="/Search/Go?query=@Uri.EscapeDataString(vm.Query)&filter=destinations"
+                       class="rtab @(vm.ActiveFilter == "destinations" ? "active" : "")">
+                        <i class="fas fa-map-marker-alt"></i> Destinations
+                        @if (vm.Destinations.Count > 0)
+                        {
+                            <span class="count-badge">@vm.Destinations.Count</span>
+                        }
+                    </a>
+                }
+                @if (vm.Hotels.Count > 0 || vm.ActiveFilter == "hotels")
+                {
+                    <a href="/Search/Go?query=@Uri.EscapeDataString(vm.Query)&filter=hotels"
+                       class="rtab @(vm.ActiveFilter == "hotels" ? "active" : "")">
+                        <i class="fas fa-hotel"></i> Hotels
+                        @if (vm.Hotels.Count > 0)
+                        {
+                            <span class="count-badge">@vm.Hotels.Count</span>
+                        }
+                    </a>
+                }
+                @if (vm.Restaurants.Count > 0 || vm.ActiveFilter == "restaurants")
+                {
+                    <a href="/Search/Go?query=@Uri.EscapeDataString(vm.Query)&filter=restaurants"
+                       class="rtab @(vm.ActiveFilter == "restaurants" ? "active" : "")">
+                        <i class="fas fa-utensils"></i> Restaurants
+                        @if (vm.Restaurants.Count > 0)
+                        {
+                            <span class="count-badge">@vm.Restaurants.Count</span>
+                        }
+                    </a>
+                }
+                @if (vm.Resorts.Count > 0 || vm.ActiveFilter == "resorts")
+                {
+                    <a href="/Search/Go?query=@Uri.EscapeDataString(vm.Query)&filter=resorts"
+                       class="rtab @(vm.ActiveFilter == "resorts" ? "active" : "")">
+                        <i class="fas fa-umbrella-beach"></i> Resorts
+                        @if (vm.Resorts.Count > 0)
+                        {
+                            <span class="count-badge">@vm.Resorts.Count</span>
+                        }
+                    </a>
+                }
+            </div>
+
+            @* No Results *@
+            @if (!vm.HasResults)
+            {
+                <div class="no-results-box">
+                    <i class="fas fa-search-minus"></i>
+                    <h3>No results found for "<strong>@vm.Query</strong>"</h3>
+                    <p>Try searching with different keywords like a city name or category.</p>
+                </div>
+            }
+            else
+            {
+                @* ===== DESTINATIONS ===== *@
+                @if (vm.Destinations.Count > 0)
+                {
+                    <div class="results-category-block">
+                        <div class="section-category-title">
+                            <i class="fas fa-map-marker-alt"></i> Destinations
+                            <span class="cat-count">@vm.Destinations.Count result(s)</span>
+                        </div>
+                        <div class="row">
+                            @foreach (var item in vm.Destinations)
+                            {
+                                var img = !string.IsNullOrEmpty(item.MainImage_Url)
+                                ? item.MainImage_Url
+                                : (!string.IsNullOrEmpty(item.Destination_Images_Urls)
+                                ? item.Destination_Images_Urls.Split(',')[0].Trim()
+                                : "");
+                                <div class="col-md-4 mb-4">
+                                    <div class="project-wrap">
+                                        <a asp-controller="Destination" asp-action="Details" asp-route-id="@item.Id"
+                                           class="img" style="position:relative; height:250px; background-image:url('@img'); display:block; background-size:cover; background-position:center;">
+                                            <span class="price">$@item.Price / person</span>
+                                            @if (item.Status == "Pending")
+                                            {
+                                                <span style="position:absolute;top:5px;right:5px;background:#f39c12;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;z-index:10;">⏳ Pending</span>
+                                            }
+                                        </a>
+                                        <div class="text p-4">
+                                            <span class="days">@item.Days Days Tour</span>
+                                            <h3><a asp-controller="Destination" asp-action="Details" asp-route-id="@item.Id">@item.Destination_Name</a></h3>
+                                            <p class="location"><span class="fa fa-map-marker"></span> @item.Location, @item.Province</p>
+                                            <p class="mb-0">
+                                                <a asp-controller="Destination" asp-action="Details" asp-route-id="@item.Id"
+                                                   class="btn btn-primary" style="width:100%;height:45px;line-height:30px;">View Details</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @* ===== HOTELS ===== *@
+                @if (vm.Hotels.Count > 0)
+                {
+                    <div class="results-category-block">
+                        <div class="section-category-title">
+                            <i class="fas fa-hotel"></i> Hotels
+                            <span class="cat-count">@vm.Hotels.Count result(s)</span>
+                        </div>
+                        <div class="row">
+                            @foreach (var hotel in vm.Hotels)
+                            {
+                                var img = !string.IsNullOrEmpty(hotel.MainImage_Url)
+                                ? hotel.MainImage_Url
+                                : (!string.IsNullOrEmpty(hotel.Hotel_Images_Urls)
+                                ? hotel.Hotel_Images_Urls.Split(',')[0].Trim()
+                                : "~/images/hotel-resto-1.jpg");
+                                <div class="col-md-4 mb-4">
+                                    <div class="project-wrap hotel">
+                                        <a asp-controller="Hotel" asp-action="Details" asp-route-id="@hotel.Id"
+                                           class="img" style="position:relative; height:250px; background-image:url('@Url.Content(img)'); display:block; background-size:cover; background-position:center;">
+                                            @if (hotel.Status == "Pending")
+                                            {
+                                                <span style="position:absolute;top:5px;right:5px;background:#f39c12;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;z-index:10;">⏳ Pending</span>
+                                            }
+                                        </a>
+                                        <div class="text p-4">
+                                            <p class="star mb-2">
+                                                @for (int i = 1; i <= 5; i++)
+                                                {
+                                                    <span class="fa fa-star@(i <= (int)hotel.Rating ? "" : "-o")"></span>
+                                                }
+                                            </p>
+                                            <h3><a asp-controller="Hotel" asp-action="Details" asp-route-id="@hotel.Id">@hotel.Hotel_Name</a></h3>
+                                            <p class="location"><span class="fa fa-map-marker"></span> @hotel.Location</p>
+                                            <p class="mb-0">
+                                                <a asp-controller="Hotel" asp-action="Details" asp-route-id="@hotel.Id"
+                                                   class="btn btn-primary" style="width:100%;height:45px;line-height:30px;">View Details</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @* ===== RESTAURANTS ===== *@
+                @if (vm.Restaurants.Count > 0)
+                {
+                    <div class="results-category-block">
+                        <div class="section-category-title">
+                            <i class="fas fa-utensils"></i> Restaurants
+                            <span class="cat-count">@vm.Restaurants.Count result(s)</span>
+                        </div>
+                        <div class="row">
+                            @foreach (var item in vm.Restaurants)
+                            {
+                                var img = string.IsNullOrEmpty(item.Restaurant_Image_Url)
+                                ? "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&h=400&fit=crop"
+                                : item.Restaurant_Image_Url;
+                                <div class="col-md-4 mb-4">
+                                    <div class="project-wrap hotel">
+                                        <a asp-controller="Restaurant" asp-action="Details" asp-route-id="@item.RestaurantId"
+                                           class="img" style="position:relative; height:250px; background-image:url('@img'); display:block; background-size:cover; background-position:center;">
+                                            @if (item.Status == "Pending")
+                                            {
+                                                <span style="position:absolute;top:5px;right:5px;background:#f39c12;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;z-index:10;">⏳ Pending</span>
+                                            }
+                                        </a>
+                                        <div class="text p-4">
+                                            <p class="star mb-2">
+                                                @for (int i = 1; i <= 5; i++)
+                                                {
+                                                    <span class="fa fa-star@(i <= (int)item.Rating ? "" : "-o")"></span>
+                                                }
+                                            </p>
+                                            <span class="days">@item.CuisineType</span>
+                                            <h3><a asp-controller="Restaurant" asp-action="Details" asp-route-id="@item.RestaurantId">@item.Restaurant_Name</a></h3>
+                                            <p class="mb-0"><strong>Hours:</strong> @item.OpeningTime - @item.ClosingTime</p>
+                                            <p class="location"><span class="fa fa-map-marker"></span> @item.Location</p>
+                                            <p class="mb-0">
+                                                <a asp-controller="Restaurant" asp-action="Details" asp-route-id="@item.RestaurantId"
+                                                   class="btn btn-primary" style="width:100%;height:45px;line-height:30px;">View Menu</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @* ===== RESORTS ===== *@
+                @if (vm.Resorts.Count > 0)
+                {
+                    <div class="results-category-block">
+                        <div class="section-category-title">
+                            <i class="fas fa-umbrella-beach"></i> Resorts
+                            <span class="cat-count">@vm.Resorts.Count result(s)</span>
+                        </div>
+                        <div class="row">
+                            @foreach (var resort in vm.Resorts)
+                            {
+                                var img = !string.IsNullOrEmpty(resort.MainImage_Url)
+                                ? resort.MainImage_Url
+                                : (!string.IsNullOrEmpty(resort.Resort_Images_Urls)
+                                ? resort.Resort_Images_Urls.Split(',')[0].Trim()
+                                : "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=500&h=400&fit=crop");
+                                <div class="col-md-4 mb-4">
+                                    <div class="project-wrap hotel">
+                                        <a asp-controller="Resort" asp-action="Details" asp-route-id="@resort.Id"
+                                           class="img" style="height:250px; background-image:url('@img'); display:block; background-size:cover; background-position:center;">
+                                            <span class="price">$@resort.Price/night</span>
+                                        </a>
+                                        <div class="text p-4">
+                                            <p class="star mb-2">
+                                                @for (int i = 1; i <= 5; i++)
+                                                {
+                                                    <span class="fa fa-star@(i <= (int)resort.Rating ? "" : "-o")"></span>
+                                                }
+                                            </p>
+                                            <span class="days">@resort.Category</span>
+                                            <h3><a asp-controller="Resort" asp-action="Details" asp-route-id="@resort.Id">@resort.Resort_Name</a></h3>
+                                            <p class="location"><span class="fa fa-map-marker"></span> @resort.Location</p>
+                                            <p class="mb-0">
+                                                <a asp-controller="Resort" asp-action="Details" asp-route-id="@resort.Id"
+                                                   class="btn btn-primary" style="width:100%;height:45px;line-height:30px;">View Package</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        let activeFilter = '@vm.ActiveFilter';
+
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                activeFilter = this.dataset.filter;
+            });
+        });
+
+        function setSearch(term) {
+            document.getElementById('searchInput').value = term;
+            document.getElementById('searchInput').focus();
+        }
+
+        function doSearch() {
+            const q = document.getElementById('searchInput').value.trim();
+            if (!q) return;
+            window.location.href = '/Search/Go?query=' + encodeURIComponent(q) + '&filter=' + activeFilter;
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') doSearch();
+        });
+    </script>
+}

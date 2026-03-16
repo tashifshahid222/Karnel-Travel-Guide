@@ -1,0 +1,349 @@
+﻿@model karnel_travel_guide.Models.Resort
+
+@{
+    var galleryImages = string.IsNullOrEmpty(Model.Resort_Images_Urls)
+        ? new string[] { }
+        : Model.Resort_Images_Urls.Split(',').Select(i => i.Trim()).ToArray();
+
+    var mainImage = !string.IsNullOrEmpty(Model.MainImage_Url)
+        ? Model.MainImage_Url
+        : (galleryImages.Length > 0 ? galleryImages[0] : "/images/hotel-resto-1.jpg");
+}
+
+@section Style {
+    <link rel="stylesheet" href="~/css/resort-detail.css" />
+}
+
+<!-- Hero Section -->
+<section class="hero-wrap hero-wrap-2 js-fullheight" style="background-image: url('@mainImage');">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+            <div class="col-md-9 ftco-animate pb-5 text-center">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Resort" asp-action="Index">Home <i class="fa fa-chevron-right"></i></a></span>
+                    <span class="mr-2"><a asp-controller="Resort" asp-action="Index">Resorts <i class="fa fa-chevron-right"></i></a></span>
+                    <span>Package Details <i class="fa fa-chevron-right"></i></span>
+                </p>
+                <h1 class="mb-0 bread">@Model.Resort_Name</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Package Details Section -->
+<section class="ftco-section">
+    <div class="container">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <!-- Resort Gallery -->
+                <div class="resort-gallery mb-4">
+                    <!-- ✅ Big Main Image -->
+                    <div class="main-image">
+                        <a href="@mainImage" class="image-popup" id="mainImageLink">
+                            <img src="@mainImage" alt="@Model.Resort_Name" id="mainImage">
+                        </a>
+                    </div>
+
+                    <!-- ✅ Gallery Thumbnails (max 4) -->
+                    @if (galleryImages.Length > 0)
+                    {
+                        <div class="row gallery-thumbnails mt-3">
+                            @for (int i = 0; i < galleryImages.Length && i < 4; i++)
+                            {
+                                <div class="col-3">
+                                    <a href="@galleryImages[i]" class="image-popup">
+                                        <img src="@galleryImages[i]" alt="Resort View @(i + 1)" class="img-fluid thumbnail-img">
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Package Overview -->
+                <div class="package-overview mb-4">
+                    <div class="heading-section mb-4">
+                        <span class="subheading">@Model.Category</span>
+                        <h2>@Model.Resort_Name</h2>
+                    </div>
+
+                    <div class="package-meta mb-4">
+                        <span class="badge badge-primary mr-2">
+                            <i class="fa fa-star"></i> @Model.Rating / 5 Star Resort
+                        </span>
+                        <span class="badge badge-success mr-2">
+                            <i class="fa fa-check"></i> Best Season: Nov-Apr
+                        </span>
+                        <span class="badge badge-info">
+                            <i class="fa fa-map-marker"></i> @Model.Location
+                        </span>
+                    </div>
+
+                    <p class="package-description">@Model.Resort_Description</p>
+                </div>
+
+                <!-- Package Details Cards -->
+                <div class="package-details-cards">
+                    <div class="detail-card mb-4">
+                        <div class="card-header">
+                            <h3><i class="fa fa-bed"></i> Accommodation Details</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="detail-list">
+                                        <li><strong>Room Type:</strong> @(string.IsNullOrEmpty(Model.RoomType) ? "N/A" : Model.RoomType)</li>
+                                        <li><strong>Max Guests:</strong> @Model.MaxGuests Guests</li>
+                                        <li><strong>Bed Type:</strong> @(string.IsNullOrEmpty(Model.BedType) ? "N/A" : Model.BedType)</li>
+                                        <li><strong>Room Size:</strong> @Model.RoomSizeM2 sqm</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="detail-list">
+                                        <li><i class="fa fa-check-circle text-success"></i> Air Conditioning</li>
+                                        <li><i class="fa fa-check-circle text-success"></i> Free Wi-Fi</li>
+                                        <li><i class="fa fa-check-circle text-success"></i> Smart TV</li>
+                                        <li><i class="fa fa-check-circle text-success"></i> Private Balcony</li>
+                                        <li><i class="fa fa-check-circle text-success"></i> Mini Bar</li>
+                                        <li><i class="fa fa-check-circle text-success"></i> Safe Box</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card mb-4">
+                        <div class="card-header">
+                            <h3><i class="fa fa-cutlery"></i> Meals & Dining</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="meal-item">
+                                        <i class="fa fa-coffee meal-icon"></i>
+                                        <h4>Breakfast</h4>
+                                        <p>Buffet breakfast at Ocean Breeze Restaurant (7AM - 11AM)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="meal-item">
+                                        <i class="fas fa-sun meal-icon"></i>
+                                        <h4>Lunch</h4>
+                                        <p>Set menu or buffet at Poolside Grill (12PM - 3PM)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="meal-item">
+                                        <i class="fas fa-moon meal-icon"></i>
+                                        <h4>Dinner</h4>
+                                        <p>4-course dinner at Sunset Terrace (6PM - 10PM)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card mb-4">
+                        <div class="card-header">
+                            <h3><i class="fa fa-star"></i> Activities & Facilities</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4>Water Activities</h4>
+                                    <ul class="activity-list">
+                                        <li><i class="fa fa-check"></i> Infinity Swimming Pool</li>
+                                        <li><i class="fa fa-check"></i> Private Beach Access</li>
+                                        <li><i class="fa fa-check"></i> Snorkeling Equipment</li>
+                                        <li><i class="fa fa-check"></i> Kayaking</li>
+                                        <li><i class="fa fa-check"></i> Stand-up Paddleboarding</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4>Recreation</h4>
+                                    <ul class="activity-list">
+                                        <li><i class="fa fa-check"></i> Fitness Center (24/7)</li>
+                                        <li><i class="fa fa-check"></i> Spa & Massage Services</li>
+                                        <li><i class="fa fa-check"></i> Kids Play Area</li>
+                                        <li><i class="fa fa-check"></i> Beach Volleyball</li>
+                                        <li><i class="fa fa-check"></i> Yoga Sessions (Morning)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card mb-4">
+                        <div class="card-header">
+                            <h3><i class="fa fa-file-text"></i> Terms & Conditions</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="terms-list">
+                                <li>Full payment required at time of booking</li>
+                                <li>Free cancellation up to 7 days before check-in</li>
+                                <li>50% charge for cancellations 3-7 days before check-in</li>
+                                <li>No refund for cancellations within 72 hours of check-in</li>
+                                <li>Valid government ID required at check-in</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="sidebar-sticky">
+                    <!-- Booking Card -->
+                    <div class="booking-card">
+                        <div class="price-section">
+                            <div class="price-label">Package Price</div>
+                            <div class="price-amount">$@Model.Price<span>/night</span></div>
+                        </div>
+                        <div class="booking-form">
+                            <div class="form-group">
+                                <label>Check-in Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Check-out Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Guests</label>
+                                <select class="form-control">
+                                    <option>1 Guest</option>
+                                    <option selected>2 Guests</option>
+                                    <option>3 Guests</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary btn-block btn-lg mb-2">
+                                <i class="fa fa-check-circle"></i> Book Now
+                            </button>
+                            <button class="btn btn-outline-primary btn-block">
+                                <i class="fa fa-phone"></i> Contact
+                            </button>
+                        </div>
+                        <div class="contact-info mt-3">
+                            <h4>Need Help?</h4>
+                            <ul class="contact-list">
+                                <li><i class="fa fa-phone"></i><a href="tel:+639123456789">	+2 392 3929 210/a></li>
+                                <li><i class="fa fa-envelope"></i><a href="mailto:info@yourdomain.com">info@yourdomain.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Quick Info Card -->
+                    <div class="info-card mt-4">
+                        <h4><i class="fa fa-info-circle"></i> Quick Info</h4>
+                        <ul class="info-list">
+                            <li><i class="fa fa-map-marker"></i><span>@Model.Location</span></li>
+                            <li><i class="fa fa-tag"></i><span>@Model.Category</span></li>
+                            <li><i class="fa fa-wifi"></i><span>Free High-Speed Wi-Fi</span></li>
+                            <li><i class="fa fa-car"></i><span>Airport Transfer Available</span></li>
+                            <li><i class="fa fa-credit-card"></i><span>All Major Cards Accepted</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Rating Card -->
+                    <div class="rating-card mt-4">
+                        <h4>Guest Rating</h4>
+                        <div class="overall-rating">
+                            <span class="rating-number">@Model.Rating</span>
+                            <div class="rating-stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="fa fa-star@(i <= (int)Model.Rating ? "" : "-o")"></i>
+                                }
+                            </div>
+                            <p class="rating-count">@Model.Rating / 5 Stars</p>
+                        </div>
+                        <div class="rating-breakdown">
+                            <div class="rating-item">
+                                <span>Cleanliness</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div>
+                                <span>4.9</span>
+                            </div>
+                            <div class="rating-item">
+                                <span>Service</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width:90%"></div></div>
+                                <span>4.7</span>
+                            </div>
+                            <div class="rating-item">
+                                <span>Facilities</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width:92%"></div></div>
+                                <span>4.8</span>
+                            </div>
+                            <div class="rating-item">
+                                <span>Location</span>
+                                <div class="rating-bar"><div class="rating-fill" style="width:98%"></div></div>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Similar Packages Section -->
+<section class="similar-packages-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-7 text-center heading-section ftco-animate">
+                <span class="subheading">Discover More</span>
+                <h2>Similar Resort Packages</h2>
+            </div>
+        </div>
+        <div class="row">
+            @if (ViewBag.SimilarResorts != null &&
+                        ((List<karnel_travel_guide.Models.Resort>)ViewBag.SimilarResorts).Count > 0)
+            {
+                foreach (var similar in (List<karnel_travel_guide.Models.Resort>)ViewBag.SimilarResorts)
+                {
+                    // ✅ Similar cards mein bhi MainImage pehle
+                    var similarImage = !string.IsNullOrEmpty(similar.MainImage_Url)
+                    ? similar.MainImage_Url
+                    : (!string.IsNullOrEmpty(similar.Resort_Images_Urls)
+                    ? similar.Resort_Images_Urls.Split(',')[0].Trim()
+                    : "/images/hotel-resto-1.jpg");
+
+                    <div class="col-md-4 ftco-animate">
+                        <div class="project-wrap hotel">
+                            <a asp-controller="Resort" asp-action="Details"
+                               asp-route-id="@similar.Id"
+                               class="img"
+                               style="background-image: url('@Url.Content(similarImage)');">
+                                <span class="price">$@similar.Price/night</span>
+                            </a>
+                            <div class="text p-4">
+                                <p class="star mb-2">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <span class="fa fa-star@(i <= (int)similar.Rating ? "" : "-o")"></span>
+                                    }
+                                </p>
+                                <span class="days">@similar.Category</span>
+                                <h3>
+                                    <a asp-controller="Resort" asp-action="Details"
+                                       asp-route-id="@similar.Id">@similar.Resort_Name</a>
+                                </h3>
+                                <p class="location">
+                                    <span class="fa fa-map-marker"></span> @similar.Location
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-md-12 text-center">
+                    <p class="text-muted">No similar resorts found.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,134 @@
+﻿@model IEnumerable<karnel_travel_guide.Models.Restaurant>
+
+@{
+    ViewData["Title"] = "MenuCategoryAndItem_List";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var restaurantName = Model.FirstOrDefault()?.Restaurant_Name;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/list-style.css">
+}
+
+<h1>
+    @if (!string.IsNullOrEmpty(restaurantName))
+    {
+        <span>@restaurantName — Menu Items</span>
+    }
+    else
+    {
+        <span>Menu Category & Item List</span>
+    }
+</h1>
+
+<p>
+    <a asp-action="Restaurant_List" class="btn btn-secondary btn-sm">← Back to Restaurants</a>
+    @if (Model.Any())
+    {
+        <a asp-action="AddMenuCategoryAndItem"
+           asp-route-restaurantId="@Model.First().RestaurantId"
+           class="btn btn-primary btn-sm ml-2">+ Add Menu Item</a>
+    }
+</p>
+
+<div class="table-scroll-wrapper">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Restaurant</th>
+                <th>Category</th>
+                <th>Item Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Spice</th>
+                <th>Veg</th>
+                <th>Chef</th>
+                <th>Popular</th>
+                <th>Available</th>
+                <th>Created At</th>
+                <th>Updated At</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int serial = 1;
+            }
+
+            @foreach (var restaurant in Model)
+            {
+                @foreach (var category in restaurant.MenuCategories)
+                {
+                    @foreach (var item in category.MenuItems)
+                    {
+                        <tr>
+                            <td>@(serial++)</td>
+                            <td>@restaurant.Restaurant_Name</td>
+                            <td>@category.CategoryName</td>
+                            <td>@item.Name</td>
+                            <td>
+                                @{
+                                    var w = item.Description?.Split(' ').Take(6);
+                                    var sd = w != null ? string.Join(" ", w) : "";
+                                }
+                                @sd@(item.Description?.Split(' ').Length > 6 ? "…" : "")
+                            </td>
+                            <td>$. @item.Price.ToString("0.00")</td>
+                            <td>
+                                @(!string.IsNullOrEmpty(item.SpiceLevel) && item.SpiceLevel != "None"
+                                                    ? "🌶️ " + item.SpiceLevel : "—")
+                            </td>
+                            <td>@(item.IsVegetarian ? "✅" : "❌")</td>
+                            <td>@(item.IsChefSpecial ? "✅" : "❌")</td>
+                            <td>@(item.IsMostOrdered ? "✅" : "❌")</td>
+                            <td>@(item.IsAvailable ? "✅" : "❌")</td>
+                            <td>@item.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                            <td>@item.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                            <td class="action">
+                                @* Edit — form page par jao *@
+                                <a asp-action="EditMenuCategoryAndItem"
+                                   asp-route-restaurantId="@restaurant.RestaurantId"
+                                   asp-route-menuItemId="@item.MenuItemId"
+                                   class="edit">Edit</a>
+                                <a asp-action="MenuCategoryAndItem_Detail"
+                                   asp-route-id="@restaurant.RestaurantId"
+                                   class="details">Detail</a>
+                                @* Delete — item + category dono delete karo *@
+                                <form asp-action="DeleteMenuItem" method="post"
+                                      onsubmit="return confirm('Delete this item and its category?');"
+                                      style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="itemId" value="@item.MenuItemId" />
+                                    <input type="hidden" name="categoryId" value="@category.MenuCategoryId" />
+                                    <button type="submit" class="delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            }
+            @{
+                bool hasItems = Model.Any(r => r.MenuCategories.Any(c => c.MenuItems.Any()));
+            }
+
+            @if (!hasItems)
+            {
+                <tr>
+                    <td colspan="14" class="text-center text-muted py-4">No menu found. Add one!</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        const slider = document.querySelector('.table-scroll-wrapper');
+        let down = false, sx, sl;
+        slider.addEventListener('mousedown',  e => { down=true; slider.classList.add('active'); sx=e.pageX-slider.offsetLeft; sl=slider.scrollLeft; });
+        slider.addEventListener('mouseleave', ()=> { down=false; slider.classList.remove('active'); });
+        slider.addEventListener('mouseup',    ()=> { down=false; slider.classList.remove('active'); });
+        slider.addEventListener('mousemove',  e => { if(!down) return; e.preventDefault(); slider.scrollLeft = sl-(e.pageX-slider.offsetLeft-sx)*2; });
+    </script>
+}

@@ -1,0 +1,147 @@
+﻿@model karnel_travel_guide.Models.Restaurant
+
+@{
+    ViewData["Title"] = "Edit Restaurant";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/form-style.css">
+}
+
+<h1>Edit Restaurant</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+
+        <form asp-action="Restaurant_Edit"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="RestaurantId" />
+            <input maxlength="30" type="hidden" asp-for="Restaurant_Image_Url" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+            <!-- ================= BASIC INFORMATION ================= -->
+            <h5 class="mt-3 mb-2" style="color:#00d4aa;">Basic Information</h5>
+
+            <div class="form-group">
+                <label asp-for="Restaurant_Name"></label>
+                <input maxlength="30" asp-for="Restaurant_Name" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CuisineType"></label>
+                <input maxlength="30" asp-for="CuisineType" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Location"></label>
+                <input maxlength="30" asp-for="Location" class="form-control" />
+            </div>
+
+
+            <!-- ================= TIMING ================= -->
+            <h5 class="mt-4 mb-2" style="color:#00d4aa;">Restaurant Timing</h5>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                    <label asp-for="OpeningTime"></label>
+                    <input maxlength="30" asp-for="OpeningTime"
+                           type="time"
+                           class="form-control" />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                    <label asp-for="ClosingTime"></label>
+                    <input maxlength="30" asp-for="ClosingTime"
+                           type="time"
+                           class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ================= DETAILS ================= -->
+            <h5 class="mt-4 mb-2" style="color:#00d4aa;">Restaurant Details</h5>
+
+            <div class="form-group">
+                <label asp-for="Rating">Rating (0 - 5)</label>
+                <input maxlength="30" asp-for="Rating"
+                       type="number"
+                       step="0.1"
+                       min="0"
+                       max="5"
+                       class="form-control" />
+            </div>
+
+
+            <!-- ================= IMAGE ================= -->
+            <h5 class="mt-4 mb-2" style="color:#00d4aa;">Restaurant Image</h5>
+
+            <div class="form-group">
+
+                @if (!string.IsNullOrEmpty(Model.Restaurant_Image_Url))
+                {
+                    <div style="margin-bottom:10px;">
+                        <img src="@Model.Restaurant_Image_Url"
+                             width="120"
+                             height="90"
+                             style="object-fit:cover;
+                        border-radius:8px;
+                        border:2px solid #00d4aa;" />
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No image uploaded</p>
+                }
+
+                <label>Upload New Image</label>
+                <input maxlength="30" asp-for="Restaurant_Image"
+                       type="file"
+                       accept="image/*"
+                       class="form-control" />
+
+            </div>
+
+
+            <!-- ================= SETTINGS ================= -->
+            <h5 class="mt-4 mb-2" style="color:#00d4aa;">Settings</h5>
+
+            <div class="form-group">
+                <label asp-for="Status"></label>
+                <select asp-for="Status" class="form-control">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+
+            <div class="form-group mt-4">
+                <input maxlength="30" type="submit"
+                       value="Update Restaurant"
+                       class="btn btn-primary" />
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Restaurant_List">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

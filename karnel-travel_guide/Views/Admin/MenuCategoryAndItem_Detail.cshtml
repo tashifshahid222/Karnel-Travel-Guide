@@ -1,0 +1,83 @@
+﻿@model karnel_travel_guide.Models.Restaurant
+
+@{
+    ViewData["Title"] = "MenuCategoryAndItem_Detail";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/detail-style.css">
+}
+
+<h1>Menu Category & Item Detail</h1>
+
+@{
+    int serial = 1;
+}
+
+@foreach (var category in Model.MenuCategories)
+{
+    @foreach (var item in category.MenuItems)
+    {
+        <div>
+            <h4>@item.Name</h4>
+            <hr />
+            <dl class="row">
+
+                <dt class="col-sm-3">Restaurant</dt>
+                <dd class="col-sm-9">@Model.Restaurant_Name</dd>
+
+                <dt class="col-sm-3">Category</dt>
+                <dd class="col-sm-9">@category.CategoryName</dd>
+
+                <dt class="col-sm-3">Item Name</dt>
+                <dd class="col-sm-9">@item.Name</dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">@item.Description</dd>
+
+                <dt class="col-sm-3">Price</dt>
+                <dd class="col-sm-9">$. @item.Price.ToString("0.00")</dd>
+
+                <dt class="col-sm-3">Spice</dt>
+                <dd class="col-sm-9">
+                    @(!string.IsNullOrEmpty(item.SpiceLevel) && item.SpiceLevel != "None"
+                                ? "🌶️ " + item.SpiceLevel : "—")
+                </dd>
+
+                <dt class="col-sm-3">Veg</dt>
+                <dd class="col-sm-9">@(item.IsVegetarian ? "✅" : "❌")</dd>
+
+                <dt class="col-sm-3">Chef</dt>
+                <dd class="col-sm-9">@(item.IsChefSpecial ? "✅" : "❌")</dd>
+
+                <dt class="col-sm-3">Popular</dt>
+                <dd class="col-sm-9">@(item.IsMostOrdered ? "✅" : "❌")</dd>
+
+                <dt class="col-sm-3">Available</dt>
+                <dd class="col-sm-9">
+                    @if (item.IsAvailable)
+                    {
+                        <span style="background:#28a745;color:#fff;padding:3px 12px;border-radius:12px;font-size:12px;">Available</span>
+                    }
+                    else
+                    {
+                        <span style="background:#dc3545;color:#fff;padding:3px 12px;border-radius:12px;font-size:12px;">Unavailable</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Created At</dt>
+                <dd class="col-sm-9">@item.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+
+                <dt class="col-sm-3">Updated At</dt>
+                <dd class="col-sm-9">@item.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+            </dl>
+        </div>
+    }
+}
+
+<div class="mt-3">
+    <a asp-action="EditMenuCategoryAndItem" asp-route-restaurantId="@Model.RestaurantId">Edit</a> |
+    <a asp-action="MenuCategoryAndItem_List" asp-route-restaurantId="@Model.RestaurantId">Back to Menu List</a> |
+    <a asp-action="Restaurant_List">Back to Restaurants</a>
+</div>

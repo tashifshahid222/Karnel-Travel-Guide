@@ -1,0 +1,464 @@
+﻿
+/* Page Title */
+h1 {
+    color: #333;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+body.dark-mode h1 {
+    color: #e0e0e0;
+}
+
+/* Section Heading */
+h4 {
+    color: #333;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    margin-top: 15px;
+}
+
+body.dark-mode h4 {
+    color: #e0e0e0;
+}
+
+/* ===== DETAILS CONTENT WRAPPER (Like Form Container) ===== */
+h1 + div {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 35px;
+    margin-bottom: 30px;
+}
+
+body.dark-mode h1 + div {
+    background: #2a2a2a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== DEFINITION LIST STYLING ===== */
+dl.row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+body.dark-mode dl.row {
+    color: #e0e0e0;
+}
+
+/* Definition List Terms */
+dl.row dt {
+    grid-column: 1;
+    font-size: 13px;
+    font-weight: 700;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #00d4aa;
+}
+
+body.dark-mode dl.row dt {
+    color: #8a95b0;
+    border-bottom: 2px solid #8b5cf6;
+}
+
+/* Definition List Data */
+dl.row dd {
+    grid-column: 1;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border-left: 4px solid #00d4aa;
+    margin-left: 0;
+    word-break: break-word;
+}
+
+body.dark-mode dl.row dd {
+    color: #e0e0e0;
+    background: #333;
+    border-left: 4px solid #8b5cf6;
+}
+
+/* ===== DESTINATION IMAGE STYLING ===== */
+.destination-image-wrapper {
+    overflow: hidden;
+    border-radius: 8px;
+    display: inline-block;
+    background: #f5f5f5;
+    border: 3px solid #00d4aa;
+    transition: all 0.3s ease;
+}
+
+    .destination-image-wrapper img {
+        display: block;
+        width: 200px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 6px;
+        transition: transform 0.3s ease;
+    }
+
+    .destination-image-wrapper:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+    }
+
+        .destination-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+body.dark-mode .destination-image-wrapper {
+    background: #1a1a1a;
+    border: 3px solid #8b5cf6;
+}
+
+/* ===== HORIZONTAL RULE ===== */
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, #00d4aa 0%, #0099ff 100%, transparent 100%);
+    margin: 25px 0;
+}
+
+body.dark-mode hr {
+    background: linear-gradient(90deg, #8b5cf6 0%, #00d4aa 100%, transparent 100%);
+}
+
+/* ===== ACTION BUTTONS/LINKS WRAPPER ===== */
+h1 + div + div {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px 35px;
+    margin-bottom: 30px;
+    border-top: 2px solid #e5e5e5;
+}
+
+body.dark-mode h1 + div + div {
+    background: #2a2a2a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border-top: 2px solid #3a3a3a;
+}
+
+/* ===== ANCHOR TAGS - MATCHING FORM & LIST ===== */
+a {
+    color: #0099ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    align-items: center;
+    gap: 6px;
+}
+
+    a:hover {
+        color: #00d4aa;
+        transform: translateX(-4px);
+    }
+
+body.dark-mode a {
+    color: #00d4aa;
+}
+
+    body.dark-mode a:hover {
+        color: #00e5bb;
+    }
+
+/* Edit Button - BLUE (Button Style) */
+a[asp-action="Edit"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: white;
+    margin-right: 12px;
+    background: linear-gradient(135deg, #0099ff 0%, #0077d9 100%);
+    box-shadow: 0 4px 12px rgba(0, 153, 255, 0.3);
+}
+
+    a[asp-action="Edit"]:hover {
+        background: linear-gradient(135deg, #0088ff 0%, #0066cc 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 153, 255, 0.4);
+        color: white;
+    }
+
+/* Back to List Button - Light Link Style (Like Form) */
+a[asp-action="Index"] {
+    color: #0099ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border-radius: 0;
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: normal;
+    background: none;
+    box-shadow: none;
+    margin-right: 0;
+}
+
+    a[asp-action="Index"]:hover {
+        color: #00d4aa;
+        transform: translateX(-4px);
+        box-shadow: none;
+    }
+
+body.dark-mode a[asp-action="Index"] {
+    color: #00d4aa;
+}
+
+    body.dark-mode a[asp-action="Index"]:hover {
+        color: #00e5bb;
+        transform: translateX(-4px);
+    }
+
+/* Delete Button - RED (if present) */
+a[asp-action="Delete"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: white;
+    margin-right: 12px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+    a[asp-action="Delete"]:hover {
+        background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+        color: white;
+    }
+
+/* Dark Mode Button Styling */
+body.dark-mode a[asp-action="Edit"] {
+    background: linear-gradient(135deg, #0099ff 0%, #0077d9 100%);
+    box-shadow: none;
+}
+
+body.dark-mode a[asp-action="Delete"] {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: none;
+}
+
+body.dark-mode a:hover {
+    box-shadow: 0 6px 16px rgba(0, 212, 170, 0.2);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    h1 + div {
+        padding: 25px;
+    }
+
+    dl.row {
+        gap: 15px;
+    }
+
+        dl.row dt {
+            font-size: 12px;
+        }
+
+        dl.row dd {
+            font-size: 15px;
+            padding: 12px;
+        }
+
+    .destination-image-wrapper img {
+        width: 180px;
+        height: 130px;
+    }
+
+    a[asp-action="Edit"],
+    a[asp-action="Delete"] {
+        padding: 10px 20px;
+        font-size: 13px;
+        margin-right: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 22px;
+    }
+
+    h4 {
+        font-size: 18px;
+    }
+
+    h1 + div {
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    dl.row {
+        gap: 15px;
+    }
+
+        dl.row dt {
+            font-size: 11px;
+            margin-bottom: 0;
+        }
+
+        dl.row dd {
+            font-size: 14px;
+            padding: 10px 12px;
+        }
+
+    .destination-image-wrapper img {
+        width: 150px;
+        height: 110px;
+    }
+
+    h1 + div + div {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 20px;
+    }
+
+    a[asp-action="Edit"],
+    a[asp-action="Delete"],
+    a[asp-action="Index"] {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 16px;
+        font-size: 12px;
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    h4 {
+        font-size: 16px;
+    }
+
+    h1 + div {
+        padding: 15px;
+    }
+
+    dl.row {
+        gap: 10px;
+    }
+
+        dl.row dt {
+            font-size: 10px;
+        }
+
+        dl.row dd {
+            font-size: 13px;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+        }
+
+    .destination-image-wrapper img {
+        width: 120px;
+        height: 90px;
+    }
+
+    a[asp-action="Edit"],
+    a[asp-action="Delete"],
+    a[asp-action="Index"] {
+        padding: 8px 12px;
+        font-size: 11px;
+        margin-right: 0;
+        margin-bottom: 6px;
+    }
+
+    h1 + div + div {
+        padding: 12px 15px;
+    }
+}
+
+/* ===== ANIMATION ===== */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 + div {
+    animation: slideIn 0.5s ease-out;
+}
+
+h1 {
+    animation: slideIn 0.5s ease-out 0.05s backwards;
+}
+
+h4 {
+    animation: slideIn 0.5s ease-out 0.1s backwards;
+}
+
+dl.row dt {
+    animation: slideIn 0.5s ease-out 0.15s backwards;
+}
+
+dl.row dd {
+    animation: slideIn 0.5s ease-out 0.2s backwards;
+}
+
+/* NO ANIMATION ON ANCHOR TAGS - ONLY HOVER EFFECTS */
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    h1 + div + div {
+        display: none;
+    }
+
+    a {
+        display: none;
+    }
+
+    h1 + div {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    dl.row dd {
+        background: white;
+        border-left: 4px solid #333;
+    }
+}

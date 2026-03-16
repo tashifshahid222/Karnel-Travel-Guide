@@ -1,0 +1,146 @@
+﻿@model karnel_travel_guide.Models.Restaurant
+
+@{
+    ViewData["Title"] = "Edit Menu";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int? targetItemId = ViewBag.MenuItemId;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/form-style.css">
+}
+
+<h1>Edit Menu - @ViewBag.RestaurantName</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+
+        <form asp-action="EditMenuCategoryAndItem" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" name="restaurantId" value="@ViewBag.RestaurantId" />
+
+            <datalist id="categoryList">
+                @foreach (var cat in ViewBag.ExistingCategories as List<string> ?? new List<string>())
+                {
+                    <option value="@cat"></option>
+                }
+            </datalist>
+
+            @foreach (var category in Model.MenuCategories)
+            {
+                @foreach (var item in category.MenuItems)
+                {
+                    if (targetItemId == null || item.MenuItemId == targetItemId)
+                    {
+                        <!-- Category Name -->
+                        <div class="form-group">
+                            <label><strong>Category Name</strong></label>
+                            <input maxlength="30" type="text"
+                                   class="form-control"
+                                   name="CategoryName_@category.MenuCategoryId"
+                                   value="@category.CategoryName"
+                                   list="categoryList"
+                                   autocomplete="off" />
+                        </div>
+
+                        <!-- Item Name -->
+                        <div class="form-group">
+                            <label><strong>Item Name</strong></label>
+                            <input maxlength="30" type="text"
+                                   class="form-control"
+                                   name="ItemName_@item.MenuItemId"
+                                   value="@item.Name" />
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label><strong>Description</strong></label>
+                            <textarea class="form-control"
+                                      name="ItemDesc_@item.MenuItemId"
+                                      rows="4">@item.Description</textarea>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="form-group">
+                            <label><strong>Price</strong></label>
+                            <input maxlength="30" type="number"
+                                   step="0.01"
+                                   class="form-control"
+                                   name="ItemPrice_@item.MenuItemId"
+                                   value="@item.Price" />
+                        </div>
+
+                        <!-- Spice Level -->
+                        <div class="form-group mb-3">
+                            <label><strong>Spice Level</strong></label>
+                            <select class="form-control" name="SpiceLevel_@item.MenuItemId">
+                                <option value="">-- Select Spice Level --</option>
+                                <option value="None" selected="@(item.SpiceLevel == "None" ? "selected" : null)">None</option>
+                                <option value="Mild" selected="@(item.SpiceLevel == "Mild" ? "selected" : null)">Mild</option>
+                                <option value="Medium" selected="@(item.SpiceLevel == "Medium" ? "selected" : null)">Medium</option>
+                                <option value="Hot" selected="@(item.SpiceLevel == "Hot" ? "selected" : null)">Hot</option>
+                                <option value="Very Hot" selected="@(item.SpiceLevel == "Very Hot" ? "selected" : null)">Very Hot</option>
+                            </select>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="form-group">
+                            <label><strong>Options</strong></label>
+
+                            <label class="form-check d-flex align-items-center" style="cursor:pointer; gap:8px;">
+                                <input maxlength="30" type="checkbox" class="form-check-input maxlength="30""
+                                       name="IsVegetarian_@item.MenuItemId"
+                                       value="true"
+                                       @(item.IsVegetarian ? "checked" : "") />
+                                <span>🌱 Vegetarian</span>
+                            </label>
+
+                            <label class="form-check d-flex align-items-center" style="cursor:pointer; gap:8px;">
+                                <input maxlength="30" type="checkbox" class="form-check-input maxlength="30""
+                                       name="IsChefSpecial_@item.MenuItemId"
+                                       value="true"
+                                       @(item.IsChefSpecial ? "checked" : "") />
+                                <span>👨‍🍳 Chef's Special</span>
+                            </label>
+
+                            <label class="form-check d-flex align-items-center" style="cursor:pointer; gap:8px;">
+                                <input maxlength="30" type="checkbox" class="form-check-input maxlength="30""
+                                       name="IsMostOrdered_@item.MenuItemId"
+                                       value="true"
+                                       @(item.IsMostOrdered ? "checked" : "") />
+                                <span>⭐ Most Ordered</span>
+                            </label>
+
+                            <label class="form-check d-flex align-items-center" style="cursor:pointer; gap:8px;">
+                                <input maxlength="30" type="checkbox" class="form-check-input maxlength="30""
+                                       name="IsAvailable_@item.MenuItemId"
+                                       value="true"
+                                       @(item.IsAvailable ? "checked" : "") />
+                                <span>✅ Available</span>
+                            </label>
+                        </div>
+                    }
+                }
+            }
+
+            <div class="form-group">
+                <input maxlength="30" type="submit" value="💾 Save Changes" class="btn btn-primary" />
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div>
+    <a asp-action="MenuCategoryAndItem_List"
+       asp-route-restaurantId="@ViewBag.RestaurantId">Back to Menu</a> |
+    <a asp-action="Restaurant_List">Back to Restaurants</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

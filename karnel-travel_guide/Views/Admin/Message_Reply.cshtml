@@ -1,0 +1,107 @@
+﻿@model karnel_travel_guide.Models.Messages
+@{
+    ViewData["Title"] = "Reply to Message";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/form-style.css">
+    <link rel="stylesheet" href="~/AdminPanel/reply.css">
+
+}
+
+<div class="reply-wrapper">
+
+    <h1>
+        <span class="icon">✉️</span>
+        Reply to Message
+    </h1>
+    <hr />
+
+    @* Original Message Card *@
+    <div class="original-msg-card">
+        <div class="original-msg-header">
+            <div class="header-icon">📨</div>
+            <span>Original Message</span>
+            @if (Model.IsReplied)
+            {
+                <span class="status-badge replied">✔ Replied</span>
+            }
+            else
+            {
+                <span class="status-badge pending">⏳ Pending</span>
+            }
+        </div>
+        <div class="original-msg-body">
+            <div class="msg-meta-row">
+                <div class="msg-meta-item">
+                    <div class="meta-label">👤 From</div>
+                    <div class="meta-value">@Model.Name</div>
+                </div>
+                <div class="msg-meta-item">
+                    <div class="meta-label">📧 Email</div>
+                    <div class="meta-value">@Model.Email</div>
+                </div>
+                <div class="msg-meta-item">
+                    <div class="meta-label">📌 Subject</div>
+                    <div class="meta-value">@Model.Subject</div>
+                </div>
+                <div class="msg-meta-item">
+                    <div class="meta-label">🕐 Date</div>
+                    <div class="meta-value">@Model.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</div>
+                </div>
+            </div>
+            <div class="msg-text-box">
+                <div class="meta-label">💬 Message</div>
+                <div class="msg-content">@Model.MessageText</div>
+            </div>
+        </div>
+    </div>
+
+    @* Reply Form Card *@
+    <div class="reply-form-card">
+        <div class="reply-form-header">
+            <span class="form-header-icon">✏️</span>
+            <span>Write Your Reply</span>
+        </div>
+        <div class="reply-form-body">
+            <form asp-action="Message_Reply" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group">
+                    <label class="form-label">Reply Message <span style="color:#ef4444">*</span></label>
+                    <textarea name="ReplyText"
+                              class="reply-textarea"
+                              placeholder="Write a clear and helpful reply to @Model.Name..."
+                              required
+                              id="replyText"></textarea>
+                    <div class="char-hint" id="charHint">0 characters</div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" class="btn-send">
+                        <span>📤</span> Send Reply
+                    </button>
+                    <a asp-action="Message_List" class="btn-cancel">
+                        <span>✕</span> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        // Character counter
+        const textarea = document.getElementById('replyText');
+        const hint = document.getElementById('charHint');
+
+        textarea.addEventListener('input', function () {
+            const len = this.value.length;
+            hint.textContent = len + ' character' + (len !== 1 ? 's' : '');
+            hint.style.color = len > 10 ? '#00d4aa' : '#aaa';
+        });
+    </script>
+}

@@ -1,0 +1,113 @@
+﻿@model karnel_travel_guide.Models.MenuCategoryWithItemViewModel
+
+@{
+    ViewData["Title"] = "Add Category & Menu Item";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/form-style.css">  <!-- Form CSS -->
+}
+
+<h1>Add Category & Menu Item for "@Model.RestaurantName"</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="AddMenuCategoryAndItem" method="post">
+            <input type="hidden" asp-for="RestaurantId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="CategoryName"></label>
+
+                <input maxlength="30" asp-for="CategoryName"
+                       class="form-control"
+                       placeholder="e.g. Starters & Appetizers"
+                       list="categoryList"
+                       autocomplete="off" />
+
+                @* ✅ Database ki categories yahan aayengi *@
+                <datalist id="categoryList">
+                    @foreach (var cat in ViewBag.ExistingCategories as List<string> ?? new List<string>())
+                    {
+                        <option value="@cat"></option>
+                    }
+                </datalist>
+
+                <span asp-validation-for="CategoryName" class="text-danger"></span>
+            </div>
+
+            <!-- ───────────── Menu Item Section ───────────── -->
+            <div class="form-group">
+                <label asp-for="Item_Name"></label>
+                <input maxlength="30" asp-for="Item_Name" class="form-control" placeholder="e.g. Bruschetta Classica" />
+                <span asp-validation-for="Item_Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Item_Description"></label>
+                <textarea asp-for="Item_Description" class="form-control" rows="3" placeholder="Item description..."></textarea>
+                <span asp-validation-for="Item_Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Item_Price"></label>
+                <input maxlength="30" asp-for="Item_Price" class="form-control" type="number" step="0.01" placeholder="e.g. 12.00" />
+                <span asp-validation-for="Item_Price" class="text-danger"></span>
+            </div>
+
+            @* Wrapper div for options *@
+            <div class="form-group">
+                <label>Options</label>
+
+                <!-- Vegetarian -->
+                <label class="form-check d-flex align-items-center" style="cursor:pointer; gap:8px;">
+                    <input asp-for="IsVegetarian" class="form-check-input" type="checkbox" />
+                    <span>Vegetarian</span>
+                </label>
+
+                <!-- Chef Special -->
+                <label class="form-check d-flex align-items-center" style="cursor:pointer; gap:8px;">
+                    <input asp-for="IsChefSpecial" class="form-check-input" type="checkbox" />
+                    <span>Chef's Special</span>
+                </label>
+
+                <!-- Most Ordered -->
+                <label class="form-check d-flex align-items-center" style="cursor:pointer; gap:8px;">
+                    <input asp-for="IsMostOrdered" class="form-check-input" type="checkbox" />
+                    <span>Most Ordered</span>
+                </label>
+
+                <!-- Is Available -->
+                <label class="form-check d-flex align-items-center" style="cursor:pointer; gap:8px;">
+                    <input asp-for="IsAvailable" type="checkbox" class="form-check-input" />
+                    <span>Available</span>
+                </label>
+            </div>
+
+            <div class="form-group mt-2">
+                <label asp-for="SpiceLevel"></label>
+                <select asp-for="SpiceLevel" class="form-control">
+                    <option value="">Select Spice Level</option>
+                    <option value="Mild">Spice Mild</option>
+                    <option value="Medium">Spice Medium</option>
+                    <option value="Hot">Spice Hot</option>
+                    <option value="Very Hot">Spice Very Hot</option>
+                </select>
+                <span asp-validation-for="SpiceLevel" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input maxlength="30" type="submit" value="Save Category & Menu Item" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<div>
+    <a asp-action="MenuCategoryAndItem_List">Back to List</a>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

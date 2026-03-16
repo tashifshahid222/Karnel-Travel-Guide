@@ -1,0 +1,458 @@
+/* Hotel Details Custom Styles */
+        .hotel-detail-header {
+            background: linear-gradient(135deg, #f15d30 0%, #ff8f66 100%);
+            padding: 40px 0;
+            color: white;
+        }
+
+        .hotel-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .hotel-location {
+            font-size: 18px;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+
+        .hotel-location i {
+            margin-right: 8px;
+        }
+
+        .hotel-rating {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hotel-rating .stars {
+            color: #ffd700;
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        .hotel-rating .rating-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            margin-top: -30px;
+            margin-bottom: 50px;
+        }
+
+        .main-image {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            border-radius: 10px;
+        }
+
+        /* Hover effects */
+        .main-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* CRITICAL: Sticky Sidebar - Stays Below Navbar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 120px;
+            z-index: 100;
+        }
+
+        /* Ensure navbar stays on top */
+        #ftco-navbar {
+            z-index: 1000 !important;
+        }
+
+        /* Disable sticky on mobile */
+        @media (max-width: 991.98px) {
+            .sidebar-sticky {
+                position: relative !important;
+                top: 0 !important;
+            }
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-size: 28px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f15d30;
+            display: inline-block;
+        }
+
+        /* Room Types */
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .room-card:hover {
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .room-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .room-price {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f15d30;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .room-info {
+            padding: 25px;
+        }
+
+        .room-info h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .room-feature {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .room-feature i {
+            color: #f15d30;
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        /* Policies */
+        .policy-box {
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #f15d30;
+            margin-bottom: 20px;
+        }
+
+        .policy-box h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f15d30;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .policy-box h4 i {
+            margin-right: 10px;
+            font-size: 22px;
+        }
+
+        .policy-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .policy-box ul li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 15px;
+        }
+
+        .policy-box ul li i {
+            color: #f15d30;
+            margin-right: 10px;
+        }
+
+        /* Reviews */
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f15d30, #ff8f66);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+
+        .reviewer-info h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            color: #000;
+        }
+
+        .review-date {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .review-stars {
+            color: #ffd700;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Map */
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Action Buttons */
+        .book-now-btn-primary {
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            background-color: #f15d30;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .book-now-btn-primary:hover {
+            background: #d94d20;
+            transform: translateY(-2px);
+            box-shadow: 0px 10px 20px rgba(241, 93, 48, 0.3);
+            color: #fff;
+        }
+
+        .btn-outline-primary {
+            border: 2px solid #f15d30;
+            color: #f15d30;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background: #f15d30;
+            border: 2px solid #f15d30;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Price Box */
+        .price-box {
+            background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid #f15d30;
+        }
+
+        .price-box span {
+            font-size: 14px;
+            color: #666;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .price-box h4 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f15d30;
+            margin: 0;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #f15d30 0%, #ff8f66 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .highlight-box h3 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .highlight-item i {
+            font-size: 24px;
+            margin-right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ftco-navbar-light {
+            background: #000000 !important;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Review Form */
+        #reviewForm {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        #reviewForm .form-group {
+            margin-bottom: 20px;
+        }
+
+        #reviewForm label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        #reviewForm input,
+        #reviewForm select,
+        #reviewForm textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        #reviewForm button {
+            background: #f15d30;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #reviewForm button:hover {
+            background: #d94d20;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            font-size: 28px;
+            color: #ddd;
+            cursor: pointer;
+        }
+
+        .star-rating i {
+            transition: color 0.2s;
+            margin-right: 5px;
+        }
+
+        .star-rating i.selected {
+            color: #f15d30;
+        }
+
+        #reviewForm input:focus,
+        #reviewForm textarea:focus,
+        #reviewForm select:focus {
+            border-color: black;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hotel-title {
+                font-size: 28px;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+        }

@@ -1,0 +1,151 @@
+﻿@model karnel_travel_guide.Models.User
+@{
+    ViewData["Title"] = "Register";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/login-register.css" />
+}
+
+<!-- Auth Section - Centered between navbar and footer -->
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Auth Header -->
+            <div class="auth-header">
+                <h1>Register</h1>
+                <p>Create your travel account</p>
+            </div>
+
+            <!-- Auth Form -->
+            <div class="auth-form-wrapper">
+                <form asp-action="Register" class="auth-form">
+                    <!-- Validation Summary -->
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                    <!-- Username Field -->
+                    <div class="form-group">
+                        <label asp-for="Username" class="control-label">Username</label>
+                        <input asp-for="Username" class="form-control" type="text" placeholder="Choose a username" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label asp-for="Email" class="control-label">Email Address</label>
+                        <input asp-for="Email" class="form-control" type="email" placeholder="Enter your email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label asp-for="Password" class="control-label">Password</label>
+                        <input asp-for="Password" class="form-control" type="password" placeholder="Create a password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <div class="password-strength">
+                            <div class="password-strength-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div class="form-group">
+                        <label asp-for="Confirm_Password" class="control-label">Confirm Password</label>
+                        <input asp-for="Confirm_Password" class="form-control" type="password" placeholder="Confirm your password" />
+                        <span asp-validation-for="Confirm_Password" class="text-danger"></span>
+                    </div>
+
+                    <!-- Terms Checkbox -->
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="terms" required>
+                        <label class="form-check-label" for="terms">
+                            I agree to the <a href="#" style="color: #f15d30;">Terms & Conditions</a>
+                        </label>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger text-center">
+                            @ViewBag.Error
+                        </div>
+                    }
+                
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-submit">Create Account</button>
+
+                    <!-- Auth Footer -->
+                    <div class="auth-footer">
+                        <p>Already have an account? <a asp-controller="Account" asp-action="Login">Sign in here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Password field visibility toggle
+            const passwordField = document.querySelector('input[asp-for="Password"]');
+            const confirmField = document.querySelector('input[asp-for="Confirm_Password"]');
+
+            [passwordField, confirmField].forEach(field => {
+                if (field) {
+                    const eyeIcon = document.createElement('i');
+                    eyeIcon.className = 'fas fa-eye form-icon';
+                    eyeIcon.style.cursor = 'pointer';
+                    eyeIcon.addEventListener('click', function() {
+                        if (field.type === 'password') {
+                            field.type = 'text';
+                            eyeIcon.className = 'fas fa-eye-slash form-icon';
+                        } else {
+                            field.type = 'password';
+                            eyeIcon.className = 'fas fa-eye form-icon';
+                        }
+                    });
+                    field.parentElement.appendChild(eyeIcon);
+                }
+            });
+
+            // Password strength indicator
+            if (passwordField) {
+                passwordField.addEventListener('input', function() {
+                    const strength = calculatePasswordStrength(this.value);
+                    const bar = document.querySelector('.password-strength-bar');
+                    bar.className = 'password-strength-bar ' + strength;
+                });
+            }
+
+            // Password confirmation validation
+            if (confirmField && passwordField) {
+                confirmField.addEventListener('input', function() {
+                    if (this.value === passwordField.value && this.value !== '') {
+                        this.classList.add('is-valid');
+                        this.classList.remove('is-invalid');
+                    } else if (this.value !== '') {
+                        this.classList.add('is-invalid');
+                        this.classList.remove('is-valid');
+                    }
+                });
+            }
+        });
+
+        function calculatePasswordStrength(password) {
+            if (!password) return '';
+
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+            if (strength <= 1) return 'weak';
+            if (strength <= 2) return 'medium';
+            return 'strong';
+        }
+    </script>
+}
+
+}

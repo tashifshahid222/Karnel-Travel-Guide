@@ -1,0 +1,120 @@
+﻿@model IEnumerable<karnel_travel_guide.Models.RoomType>
+
+@{
+    ViewData["Title"] = "Room Types";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/list-style.css">
+}
+
+<h1>Room Types</h1>
+
+<p>
+    <a asp-action="Hotel_List" class="btn btn-secondary ms-2">← Back to Hotels</a>
+    <a asp-action="RoomType" asp-route-hotelId="@ViewBag.HotelId" class="btn btn-primary">+ Add New Room Type</a>
+</p>
+
+<div class="table-scroll-wrapper">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Room Name</th>
+                <th>Bed Type</th>
+                <th>Price/Night</th>
+                <th>Max Guests</th>
+                <th>Size (m²)</th>
+                <th>Total Rooms</th>
+                <th>Amenities</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Updated At</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int serial = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(serial++)</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.RoomImage_Url))
+                        {
+                            <img src="@item.RoomImage_Url" width="100" height="75"
+                                 style="object-fit:cover; border-radius:6px;" alt="@item.RoomName" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Image</span>
+                        }
+                    </td>
+                    <td><strong>@item.RoomName</strong></td>
+                    <td>@item.BedType</td>
+                    <td>$. @item.PricePerNight.ToString("0.00")</td>
+                    <td>@item.MaxGuests 👤</td>
+                    <td>@item.RoomSizeM2 m²</td>
+                    <td>@item.TotalRooms</td>
+                    <td>
+                        @{
+                            var amenities = new List<string>();
+                            if (item.HasWifi) amenities.Add("WiFi");
+                            if (item.HasAC) amenities.Add("AC");
+                            if (item.HasTV) amenities.Add("TV");
+                            if (item.HasBalcony) amenities.Add("Balcony");
+                            if (item.HasJacuzzi) amenities.Add("Jacuzzi");
+                            if (item.HasKitchenette) amenities.Add("Kitchen");
+                            if (item.HasCityView) amenities.Add("City View");
+                            if (item.HasBreakfast) amenities.Add("Breakfast");
+                        }
+                        <small>@string.Join(", ", amenities)</small>
+                    </td>
+                    <td>
+                        @switch (item.Status)
+                        {
+                            case "Available":
+                                <span class="badge-status badge-active">Available</span>
+                                break;
+                            default:
+                                <span class="badge-status badge-inactive">Unavailable</span>
+                                break;
+                        }
+                    </td>
+                    <td>@item.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                    <td>@item.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                    <td class="action">
+                        <a asp-action="RoomType_Edit" asp-route-id="@item.Id" class="edit">Edit</a>
+                        <a asp-action="RoomType_Detail" asp-route-id="@item.Id" class="details">Details</a>
+                        <form asp-action="RoomType_Delete" method="post" style="display:inline;"
+                              onsubmit="return confirm('Delete @item.RoomName?');">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="12" class="text-center text-muted py-4">No room types found. Add one!</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        const slider = document.querySelector('.table-scroll-wrapper');
+        let isDown = false, startX, scrollLeft;
+        slider.addEventListener('mousedown', (e) => { isDown = true; slider.classList.add('active'); startX = e.pageX - slider.offsetLeft; scrollLeft = slider.scrollLeft; });
+        slider.addEventListener('mouseleave', () => { isDown = false; slider.classList.remove('active'); });
+        slider.addEventListener('mouseup', () => { isDown = false; slider.classList.remove('active'); });
+        slider.addEventListener('mousemove', (e) => { if (!isDown) return; e.preventDefault(); const x = e.pageX - slider.offsetLeft; slider.scrollLeft = scrollLeft - (x - startX) * 2; });
+    </script>
+}

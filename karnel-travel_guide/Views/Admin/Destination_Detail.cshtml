@@ -1,0 +1,129 @@
+﻿@model karnel_travel_guide.Models.Destination
+
+@{
+    ViewData["Title"] = "Destination_Detail";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <!-- Add to your _AdminLayout.cshtml or view -->
+    <link rel="stylesheet" href="~/AdminPanel/detail-style.css">
+    <style>
+        .logout-btn:hover {
+            background: #dc2626 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+            color: white !important;
+        }
+    </style>
+}
+<h1>Destination_Detail</h1>
+
+<div>
+    <h4>Destination</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Destination_Name)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Destination_Name)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Description)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Description)</dd>
+
+        <dt class="col-sm-2">Main Image</dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.MainImage_Url))
+            {
+                <img src="@Model.MainImage_Url" width="180" height="130"
+                     style="object-fit:cover; border-radius:8px; border:2px solid #00d4aa;" />
+            }
+            else
+            {
+                <span class="text-muted">No main image</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Destination_Images)</dt>
+        <dd class="col-sm-10">
+            @{
+                var images = Model.Destination_Images_Urls?
+                .Split(',', StringSplitOptions.RemoveEmptyEntries);
+            }
+            @if (images != null && images.Any())
+            {
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    @foreach (var image in images)
+                    {
+                        <img src="@image.Trim()" alt="@Model.Destination_Name"
+                             width="150" height="110"
+                             style="object-fit:cover; border-radius:8px;" />
+                    }
+                </div>
+            }
+            else
+            {
+                <span class="text-muted">No gallery images</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Price)</dt>
+        <dd class="col-sm-10">$. @Model.Price.ToString("0.00")</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Location)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Location)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Province)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Province)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Duration)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Duration)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Days)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Days)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.GroupSize)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.GroupSize)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Language)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Language)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Transport)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Transport)</dd>
+
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">
+            @switch (Model.Status)
+            {
+                case "Active":
+                    <span style="background:#28a745;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;">Active</span>
+                    break;
+                case "Inactive":
+                    <span style="background:#dc3545;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;">Inactive</span>
+                    break;
+                default:
+                    <span style="background:#ffc107;color:#333;padding:3px 10px;border-radius:12px;font-size:11px;">@Model.Status</span>
+                    break;
+            }
+        </dd>
+
+        <dt class="col-sm-2">Featured</dt>
+        <dd class="col-sm-10">
+            @if (Model.IsFeatured)
+            {
+                <span style="background:#00d4aa;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;">⭐ Yes</span>
+            }
+            else
+            {
+                <span class="text-muted">No</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.CreatedAt)</dt>
+        <dd class="col-sm-10">@Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.UpdatedAt)</dt>
+        <dd class="col-sm-10">@Model.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+    </dl>
+    </div>
+<div class="mt-3">
+    <a asp-action="Destination_Edit" asp-route-id="@Model.Id">Edit</a> |
+    <a asp-action="Destination_List">Back to List</a>
+</div>

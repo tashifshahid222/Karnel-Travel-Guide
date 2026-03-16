@@ -1,0 +1,173 @@
+﻿@model karnel_travel_guide.Models.Destination
+
+@{
+    ViewData["Title"] = "Edit Destination";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/form-style.css">
+}
+
+<h1>Edit Destination</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Destination_Edit" enctype="multipart/form-data" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Hidden fields to preserve data not shown in form *@
+            <input type="hidden" asp-for="Id" />
+            <input maxlength="30" type="hidden" asp-for="Destination_Images_Urls" />
+            <input maxlength="30" type="hidden" asp-for="MainImage_Url" />
+            <input maxlength="30" type="hidden" asp-for="CreatedAt" />
+
+            <h5 class="mt-3 mb-2" style="color:#00d4aa;">Basic Information</h5>
+
+            <div class="form-group">
+                <label asp-for="Destination_Name" class="control-label"></label>
+                <input maxlength="30" asp-for="Destination_Name" class="form-control" />
+                <span asp-validation-for="Destination_Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Price" class="control-label"></label>
+                <input maxlength="30" asp-for="Price" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Location" class="control-label"></label>
+                <input maxlength="30" asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Province" class="control-label"></label>
+                <input maxlength="30" asp-for="Province" class="form-control" />
+                <span asp-validation-for="Province" class="text-danger"></span>
+            </div>
+
+            <h5 class="mt-4 mb-2" style="color:#00d4aa;">Tour Details</h5>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Duration" class="control-label"></label>
+                        <input maxlength="30" asp-for="Duration" class="form-control" />
+                        <span asp-validation-for="Duration" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Days" class="control-label"></label>
+                        <input maxlength="30" asp-for="Days" type="number" min="1" max="365" class="form-control" />
+                        <span asp-validation-for="Days" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="GroupSize" class="control-label"></label>
+                        <input maxlength="30" asp-for="GroupSize" class="form-control" />
+                        <span asp-validation-for="GroupSize" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Language" class="control-label"></label>
+                        <input maxlength="30" asp-for="Language" class="form-control" />
+                        <span asp-validation-for="Language" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Transport" class="control-label"></label>
+                <input maxlength="30" asp-for="Transport" class="form-control" />
+                <span asp-validation-for="Transport" class="text-danger"></span>
+            </div>
+
+            <h5 class="mt-4 mb-2" style="color:#00d4aa;">Images</h5>
+
+            @* Main Image *@
+            <div class="form-group">
+                <label class="control-label">Current Main Image</label><br />
+                @if (!string.IsNullOrEmpty(Model.MainImage_Url))
+                {
+                    <img src="@Model.MainImage_Url" width="120" height="90"
+                         style="object-fit:cover; border-radius:8px; border:2px solid #00d4aa; margin-bottom:8px;" />
+                }
+                else
+                {
+                    <span class="text-muted d-block mb-2">No main image set.</span>
+                }
+                <label asp-for="MainImage" class="control-label d-block mt-1">Upload New Main Image <small class="text-muted">(replaces current)</small></label>
+                <input maxlength="30" asp-for="MainImage" type="file" class="form-control" accept="image/*" />
+            </div>
+
+            @* Gallery Images *@
+            <div class="form-group">
+                <label class="control-label">Current Gallery Images</label><br />
+                @{
+                    var imgs = Model.Destination_Images_Urls?.Split(',', StringSplitOptions.RemoveEmptyEntries);
+                }
+                @if (imgs != null && imgs.Any())
+                {
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                        @foreach (var img in imgs)
+                        {
+                            <img src="@img.Trim()" width="80" height="60"
+                                 style="object-fit:cover; border-radius:6px; border:2px solid #00d4aa;" />
+                        }
+                    </div>
+                }
+                else
+                {
+                    <span class="text-muted d-block mb-2">No gallery images.</span>
+                }
+                <label asp-for="Destination_Images" class="control-label">Upload New Gallery Images <small class="text-muted">(replaces all current)</small></label>
+                <input maxlength="30" asp-for="Destination_Images" type="file" class="form-control" multiple accept="image/*" />
+                <span asp-validation-for="Destination_Images" class="text-danger"></span>
+            </div>
+
+            <h5 class="mt-4 mb-2" style="color:#00d4aa;">Settings</h5>
+
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <select asp-for="Status" class="form-control">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            <div class="form-group form-check mt-2">
+                <input maxlength="30" asp-for="IsFeatured" class="form-check-input maxlength="30"" type="checkbox" />
+                <label asp-for="IsFeatured" class="form-check-label">Feature on Homepage</label>
+            </div>
+
+            <div class="form-group mt-4">
+                <input maxlength="30" type="submit" value="Save Changes" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Destination_List">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,120 @@
+﻿@model karnel_travel_guide.Models.RoomType
+
+@{
+    ViewData["Title"] = "Room Detail";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/detail-style.css">
+}
+
+<h1>Room Type Detail</h1>
+
+<div>
+    <h4>@Model.RoomName</h4>
+    <hr />
+
+    <dl class="row">
+
+        <dt class="col-sm-3">Room Name</dt>
+        <dd class="col-sm-9">@Model.RoomName</dd>
+
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+
+        <dt class="col-sm-3">Bed Type</dt>
+        <dd class="col-sm-9">@Model.BedType</dd>
+
+        <dt class="col-sm-3">Price Per Night</dt>
+        <dd class="col-sm-9">$. @Model.PricePerNight.ToString("0.00")</dd>
+
+        <dt class="col-sm-3">Max Guests</dt>
+        <dd class="col-sm-9">@Model.MaxGuests 👤</dd>
+
+        <dt class="col-sm-3">Room Size</dt>
+        <dd class="col-sm-9">@Model.RoomSizeM2 m²</dd>
+
+        <dt class="col-sm-3">Total Rooms</dt>
+        <dd class="col-sm-9">@Model.TotalRooms</dd>
+
+        <!-- AMENITIES -->
+        <dt class="col-sm-3">Amenities</dt>
+        <dd class="col-sm-9">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                @if (Model.HasWifi)
+                {
+                    <span class="badge bg-info text-dark">📶 WiFi</span>
+                }
+                @if (Model.HasAC)
+                {
+                    <span class="badge bg-info text-dark">❄️ AC</span>
+                }
+                @if (Model.HasTV)
+                {
+                    <span class="badge bg-info text-dark">📺 TV</span>
+                }
+                @if (Model.HasBalcony)
+                {
+                    <span class="badge bg-info text-dark">🏖️ Balcony</span>
+                }
+                @if (Model.HasJacuzzi)
+                {
+                    <span class="badge bg-info text-dark">🛁 Jacuzzi</span>
+                }
+                @if (Model.HasKitchenette)
+                {
+                    <span class="badge bg-info text-dark">🍳 Kitchenette</span>
+                }
+                @if (Model.HasCityView)
+                {
+                    <span class="badge bg-info text-dark">🌆 City View</span>
+                }
+                @if (Model.HasBreakfast)
+                {
+                    <span class="badge bg-info text-dark">🍳 Breakfast</span>
+                }
+            </div>
+        </dd>
+
+        <!-- IMAGE -->
+        <dt class="col-sm-3">Room Image</dt>
+        <dd class="col-sm-9">
+            @if (!string.IsNullOrEmpty(Model.RoomImage_Url))
+            {
+                <img src="@Model.RoomImage_Url" width="200" height="150"
+                     style="object-fit:cover; border-radius:8px; border:2px solid #00d4aa;" />
+            }
+            else
+            {
+                <span class="text-muted">No image</span>
+            }
+        </dd>
+
+        <!-- STATUS -->
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">
+            @if (Model.Status == "Available")
+            {
+                <span style="background:#28a745;color:#fff;padding:3px 12px;border-radius:12px;font-size:12px;">Available</span>
+            }
+            else
+            {
+                <span style="background:#dc3545;color:#fff;padding:3px 12px;border-radius:12px;font-size:12px;">Unavailable</span>
+            }
+        </dd>
+
+        <dt class="col-sm-3">Created At</dt>
+        <dd class="col-sm-9">@Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+
+        <dt class="col-sm-3">Updated At</dt>
+        <dd class="col-sm-9">@Model.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+
+    </dl>
+</div>
+
+<div class="mt-3">
+    <a asp-action="RoomType_Edit" asp-route-id="@Model.Id">Edit</a> |
+    <a asp-action="RoomType_List" asp-route-hotelId="@Model.HotelId">Back to Room List</a> |
+    <a asp-action="Hotel_List">Back to Hotels</a>
+</div>

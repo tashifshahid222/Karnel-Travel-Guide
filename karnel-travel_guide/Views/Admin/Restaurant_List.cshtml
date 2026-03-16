@@ -1,0 +1,143 @@
+﻿@model IEnumerable<karnel_travel_guide.Models.Restaurant>
+
+@{
+    ViewData["Title"] = "Restaurant_List";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/list-style.css">
+}
+
+<h1>Restaurant List</h1>
+
+<p>
+    <a asp-controller="Admin" asp-action="Restaurant">Create New</a>
+</p>
+
+<div class="table-scroll-wrapper">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>@Html.DisplayNameFor(model => model.Restaurant_Name)</th>
+                <th>Image</th>
+                <th>@Html.DisplayNameFor(model => model.CuisineType)</th>
+                <th>@Html.DisplayNameFor(model => model.Location)</th>
+                <th>Hours</th>
+                <th>@Html.DisplayNameFor(model => model.Rating)</th>
+                <th>Categories</th>
+                <th>Menu Items</th>
+                <th>Status</th>
+                <th>Manage Menu</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int serial = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(serial++)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Restaurant_Name)</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.Restaurant_Image_Url))
+                        {
+                            <div class="restaurant-image-wrapper">
+                                <img src="@item.Restaurant_Image_Url"
+                                     alt="@item.Restaurant_Name"
+                                     width="120"
+                                     height="90"
+                                     style="object-fit:cover; border-radius:8px;" />
+                            </div>
+                        }
+                        else
+                        {
+                            <span>No Image</span>
+                        }
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.CuisineType)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Location)</td>
+                    <td>@item.OpeningTime – @item.ClosingTime</td>
+                    <td>@item.Rating.ToString("0.##") ⭐</td>
+                    <td>@item.MenuCategories.Count</td>
+                    <td>@item.MenuCategories.Sum(c => c.MenuItems.Count)</td>
+                    <td>
+                        @switch (item.Status)
+                        {
+                            case "Active":
+                                <span class="badge-status badge-active">Active</span>
+                                break;
+                            case "Inactive":
+                                <span class="badge-status badge-inactive">Inactive</span>
+                                break;
+                            default:
+                                <span class="badge-status badge-pending">@item.Status</span>
+                                break;
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="MenuCategoryAndItem_List" asp-route-restaurantId="@item.RestaurantId" class="edit">Manage Menu</a>
+                    </td>
+                    <td>@item.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                    <td>@item.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                    <td class="action">
+                        <a asp-action="Restaurant_Edit" asp-route-id="@item.RestaurantId" class="edit">Edit</a>
+                        <a asp-action="Restaurant_Detail" asp-route-id="@item.RestaurantId" class="details">Details</a>
+                        <form asp-action="Restaurant_Delete" method="post"
+                              onsubmit="return confirm('Are you sure?');" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.RestaurantId" />
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="17" class="text-center text-muted py-4">No restaurant found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        const slider = document.querySelector('.table-scroll-wrapper');
+
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            slider.classList.add('active');
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+
+        slider.addEventListener('mouseleave', () => {
+            isDown = false;
+            slider.classList.remove('active');
+        });
+
+        slider.addEventListener('mouseup', () => {
+            isDown = false;
+            slider.classList.remove('active');
+        });
+
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+}

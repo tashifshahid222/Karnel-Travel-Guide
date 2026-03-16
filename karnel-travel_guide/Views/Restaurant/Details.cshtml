@@ -1,0 +1,188 @@
+﻿@model karnel_travel_guide.Models.Restaurant
+
+@{
+    ViewData["Title"] = Model.Restaurant_Name + " - Menu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Same category naam wale group karo
+    var groupedCategories = Model.MenuCategories
+        .GroupBy(c => c.CategoryName.Trim().ToLower())
+        .Select(g => new
+        {
+            CategoryName = g.First().CategoryName,
+            Items = g.SelectMany(c => c.MenuItems).ToList()
+        })
+        .ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/restaurant-menu.css" />
+}
+
+<!-- Hero Section -->
+<section class="hero-wrap hero-wrap-2 js-fullheight"
+         style="background-image: url('@(string.IsNullOrEmpty(Model.Restaurant_Image_Url)
+                      ? "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&h=400&fit=crop"
+                      : Model.Restaurant_Image_Url)');">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+            <div class="col-md-9 ftco-animate pb-5 text-center">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a asp-controller="Home" asp-action="Index">Home <i class="fa fa-chevron-right"></i></a></span>
+                    <span class="mr-2"><a asp-controller="Restaurant" asp-action="Index">Restaurant <i class="fa fa-chevron-right"></i></a></span>
+                    <span>Menu <i class="fa fa-chevron-right"></i></span>
+                </p>
+                <h1 class="mb-0 bread">@Model.Restaurant_Name</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Restaurant Info Banner -->
+<section class="ftco-section ftco-no-pt">
+    <div class="container">
+        <div class="restaurant-info-banner">
+
+            @* ✅ Pending notice *@
+            @if (Model.Status == "Pending")
+            {
+                <div style="background:#fff3cd; border:1px solid #f39c12; border-radius:8px;
+                                padding:12px 20px; margin-bottom:15px; display:flex;
+                                align-items:center; gap:10px;">
+                    <span style="font-size:20px;">⏳</span>
+                    <strong style="color:#856404;">This restaurant is coming soon and not yet open.</strong>
+                </div>
+            }
+
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2>@Model.Restaurant_Name</h2>
+                    @if (!string.IsNullOrEmpty(Model.CuisineType))
+                    {
+                        <p><i class="fa fa-cutlery"></i> @Model.CuisineType</p>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Location))
+                    {
+                        <p><i class="fa fa-map-marker"></i> @Model.Location</p>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.OpeningTime) && !string.IsNullOrEmpty(Model.ClosingTime))
+                    {
+                        <p><i class="fa fa-clock-o"></i> Open: @Model.OpeningTime - @Model.ClosingTime</p>
+                    }
+                    <div class="star-rating">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= (int)Model.Rating)
+                            {
+                                <span class="fa fa-star"></span>
+                            }
+                            else if ((double)Model.Rating - (i - 1) >= 0.5)
+                            {
+                                <span class="fa fa-star-half-o"></span>
+                            }
+                            else
+                            {
+                                <span class="fa fa-star-o"></span>
+                            }
+                        }
+                        <span class="rating-text">(@Model.Rating/5)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Menu Section -->
+<section class="">
+    <div class="container">
+
+        @if (groupedCategories.Any())
+        {
+            @foreach (var group in groupedCategories)
+            {
+                <div class="menu-category mb-5">
+                    <h3 class="category-title">
+                        <span class="icon-dish">🍽️</span>
+                        @group.CategoryName
+                        <small class="text-muted" style="font-size:14px;">(@group.Items.Count items)</small>
+                    </h3>
+                    <div class="row">
+                        @foreach (var item in group.Items)
+                        {
+                            <div class="col-md-6">
+                                <div class="menu-item @(item.IsMostOrdered ? "popular" : "") @(!item.IsAvailable ? "unavailable" : "")">
+                                    <div class="menu-item-header">
+                                        <h4>
+                                            @item.Name
+                                            @if (item.IsVegetarian)
+                                            {
+                                                <span class="veg-badge">🌱</span>
+                                            }
+                                        </h4>
+                                        <span class="price">$@item.Price.ToString("0.00")</span>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(item.Description))
+                                    {
+                                        <p class="description">@item.Description</p>
+                                    }
+                                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                                        @if (item.IsChefSpecial)
+                                        {
+                                            <span class="chef-special">👨‍🍳 Chef's Special</span>
+                                        }
+                                        @if (item.IsMostOrdered)
+                                        {
+                                            <span class="popular-badge">⭐ Most Ordered</span>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.SpiceLevel) && item.SpiceLevel != "None")
+                                        {
+                                            <span class="spicy-badge">🌶️ @item.SpiceLevel</span>
+                                        }
+                                        @if (!item.IsAvailable)
+                                        {
+                                            <span class="badge badge-danger">Unavailable</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <p class="text-muted">No menu available for this restaurant.</p>
+            </div>
+        }
+
+        <!-- Action Buttons -->
+        <div class="row mt-5">
+            <div class="col-md-6 mb-3">
+                <a asp-controller="Restaurant" asp-action="Index" class="btn btn-secondary btn-block btn-lg">
+                    <i class="fa fa-arrow-left"></i> Back to Restaurants
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a asp-controller="Home" asp-action="Contact" class="btn btn-primary btn-block btn-lg">
+                    <i class="fa fa-cutlery"></i> Reserve Table
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('.menu-item').click(function() {
+                // Toggle the "selected" class on the clicked item
+                $(this).toggleClass('selected');
+            });
+        });
+    </script>
+}

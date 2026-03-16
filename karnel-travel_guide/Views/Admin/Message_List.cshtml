@@ -1,0 +1,114 @@
+﻿@model IEnumerable<karnel_travel_guide.Models.Messages>
+@{
+    ViewData["Title"] = "Message List";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/list-style.css">
+}
+<h1>Message List</h1>
+<div class="table-scroll-wrapper">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>@Html.DisplayNameFor(model => model.CreatedAt)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int serial = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@(serial++)</td>
+                    <td>@item.Name</td>
+                    <td>@item.Email</td>
+                    <td>
+                        @{
+                            var subjectWords = item.Subject?.Split(' ').Take(10);
+                            var shortSubject = subjectWords != null ? string.Join(" ", subjectWords) : "";
+                        }
+                        @shortSubject
+                        @if (item.Subject?.Split(' ').Length > 10)
+                        {
+                            <span>...</span>
+                        }
+                    </td>
+                    <td>
+                        @{
+                            var words = item.MessageText?.Split(' ').Take(10);
+                            var shortMsg = words != null ? string.Join(" ", words) : "";
+                        }
+                        @shortMsg
+                        @if (item.MessageText?.Split(' ').Length > 10)
+                        {
+                            <span>...</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.IsReplied)
+                        {
+                            <span class="badge bg-success">Replied</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                    <td>@item.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</td>
+                    <td class="action">
+                        <a asp-action="Message_Reply" asp-route-id="@item.Id" class="edit">Reply</a>
+                        <a asp-action="Message_Detail" asp-route-id="@item.Id" class="details">Details</a>
+                        <form asp-action="Message_Delete" method="post" onsubmit="return confirm('Delete this message?');">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        const slider = document.querySelector('.table-scroll-wrapper');
+
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            slider.classList.add('active');
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+
+        slider.addEventListener('mouseleave', () => {
+            isDown = false;
+            slider.classList.remove('active');
+        });
+
+        slider.addEventListener('mouseup', () => {
+            isDown = false;
+            slider.classList.remove('active');
+        });
+
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+}

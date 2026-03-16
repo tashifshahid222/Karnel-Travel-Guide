@@ -1,0 +1,141 @@
+﻿@model karnel_travel_guide.Models.Hotel
+
+@{
+    ViewData["Title"] = "Hotel_Detail";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/detail-style.css">
+}
+
+<h1>Hotel_Detail</h1>
+
+<div>
+    <h4>Hotel</h4>
+    <hr />
+
+    <dl class="row">
+
+        <dt class="col-sm-2">Hotel Name</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.Hotel_Name)</dd>
+
+
+        <dt class="col-sm-2">Location</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.Location)</dd>
+
+
+        <dt class="col-sm-2">Rating</dt>
+        <dd class="col-sm-10">@Model.Rating ⭐</dd>
+
+
+        <dt class="col-sm-2">Description</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.Hotel_Description)</dd>
+
+
+        <dt class="col-sm-2">Check-In Time</dt>
+        <dd class="col-sm-10">
+            @Model.CheckInTime.ToString(@"hh\:mm")
+        </dd>
+
+
+        <dt class="col-sm-2">Check-Out Time</dt>
+        <dd class="col-sm-10">
+            @Model.CheckOutTime.ToString(@"hh\:mm")
+        </dd>
+
+
+        <!-- ================= MAIN IMAGE ================= -->
+        <dt class="col-sm-2">Main Image</dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.MainImage_Url))
+            {
+                <img src="@Model.MainImage_Url"
+                     width="180"
+                     height="130"
+                     style="object-fit:cover;
+                     border-radius:8px;
+                     border:2px solid #00d4aa;" />
+            }
+            else
+            {
+                <span class="text-muted">No main image</span>
+            }
+        </dd>
+
+
+        <!-- ================= GALLERY ================= -->
+        <dt class="col-sm-2">Gallery Images</dt>
+        <dd class="col-sm-10">
+
+            @{
+                var images = Model.Hotel_Images_Urls?
+                .Split(',', StringSplitOptions.RemoveEmptyEntries);
+            }
+
+            @if (images != null && images.Any())
+            {
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    @foreach (var image in images)
+                    {
+                        <img src="@image.Trim()"
+                             width="150"
+                             height="110"
+                             style="object-fit:cover;
+                                 border-radius:8px;" />
+                    }
+                </div>
+            }
+            else
+            {
+                <span class="text-muted">No gallery images</span>
+            }
+
+        </dd>
+
+
+        <!-- ================= STATUS ================= -->
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">
+            @switch (Model.Status)
+            {
+                case "Active":
+                    <span style="background:#28a745;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;">
+                        Active
+                    </span>
+                    break;
+
+                case "Inactive":
+                    <span style="background:#dc3545;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;">
+                        Inactive
+                    </span>
+                    break;
+
+                default:
+                    <span style="background:#ffc107;color:#333;padding:3px 10px;border-radius:12px;font-size:11px;">
+                        @Model.Status
+                    </span>
+                    break;
+            }
+        </dd>
+
+
+        <dt class="col-sm-2">Created At</dt>
+        <dd class="col-sm-10">
+            @Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")
+        </dd>
+
+
+        <dt class="col-sm-2">Updated At</dt>
+        <dd class="col-sm-10">
+            @Model.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")
+        </dd>
+
+    </dl>
+</div>
+
+
+<div class="mt-3">
+    <a asp-action="Hotel_Edit" asp-route-id="@Model.Id">Edit</a> |
+    <a asp-action="Hotel_List">Back to List</a>
+</div>

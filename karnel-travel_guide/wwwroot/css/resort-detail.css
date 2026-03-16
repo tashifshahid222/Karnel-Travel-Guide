@@ -1,0 +1,666 @@
+  /* Resort Gallery */
+        .resort-gallery {
+            margin-bottom: 30px;
+        }
+
+        .resort-gallery .main-image {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .resort-gallery .main-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .resort-gallery .main-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .resort-gallery .thumbnail-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .resort-gallery .thumbnail-img:hover {
+            border-color: #f15d30;
+            transform: scale(1.05);
+        }
+
+        /* Package Meta Badges */
+        .package-meta .badge {
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 20px;
+        }
+
+        .package-description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Detail Cards */
+        .detail-card {
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 10px 23px -8px rgba(0, 0, 0, 0.11);
+            overflow: hidden;
+        }
+
+        .detail-card .card-header {
+            background: #f15d30;
+            padding: 20px;
+            border-bottom: none;
+        }
+
+        .detail-card .card-header h3 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .detail-card .card-header h3 i {
+            margin-right: 10px;
+            font-size: 22px;
+        }
+
+        .detail-card .card-body {
+            padding: 30px;
+        }
+
+        /* Detail Lists */
+        .detail-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .detail-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .detail-list li:last-child {
+            border-bottom: none;
+        }
+
+        .detail-list li strong {
+            color: #333;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .detail-list li i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        /* Meal Items */
+        .meal-item {
+            text-align: center;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .meal-item:hover {
+            background: #fff;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .meal-item .meal-icon {
+            font-size: 40px;
+            color: #f15d30;
+            margin-bottom: 15px;
+        }
+
+        .meal-item h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .meal-item p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        .complimentary-drinks {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #f15d30;
+        }
+
+        .complimentary-drinks h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .complimentary-drinks h4 i {
+            color: #f15d30;
+            margin-right: 8px;
+        }
+
+        /* Activity List */
+        .activity-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .activity-list li {
+            padding: 10px 0;
+            font-size: 15px;
+            color: #666;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .activity-list li:last-child {
+            border-bottom: none;
+        }
+
+        .activity-list li i {
+            color: #28a745;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        /* Special Inclusions */
+        .special-inclusions h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .special-inclusions h4 i {
+            color: #f15d30;
+            margin-right: 8px;
+        }
+
+        .inclusion-box {
+            background: linear-gradient(135deg, #f15d30 0%, #ff8c42 100%);
+            padding: 25px;
+            border-radius: 5px;
+            text-align: center;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .inclusion-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 25px rgba(241, 93, 48, 0.3);
+        }
+
+        .inclusion-box i {
+            font-size: 36px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .inclusion-box p {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Validity Info */
+        .validity-info {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #f15d30;
+        }
+
+        .validity-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .validity-info .duration-text,
+        .validity-info .season-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f15d30;
+            margin-bottom: 5px;
+        }
+
+        .validity-info .small-text {
+            font-size: 13px;
+            color: #999;
+            margin: 0;
+        }
+
+        .available-dates h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            margin-top: 20px;
+        }
+
+        /* Terms List */
+        .terms-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .terms-list li {
+            padding: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+            color: #666;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .terms-list li:last-child {
+            border-bottom: none;
+        }
+
+        .terms-list li:before {
+            content: "\f05d";
+            font-family: 'FontAwesome';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #f15d30;
+            font-size: 14px;
+        }
+
+        /* Custom Sticky Sidebar - stays below navbar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 120px; /* Adjust based on your navbar height */
+            z-index: 100; /* Lower than navbar z-index */
+        }
+        
+        /* Ensure navbar stays on top */
+        #ftco-navbar {
+            z-index: 1000 !important;
+        }
+        
+        /* Disable sticky on mobile */
+        @media (max-width: 991.98px) {
+            .sidebar-sticky {
+                position: relative !important;
+                top: 0 !important;
+            }
+        }
+
+        /* Booking Card - Sidebar */
+        .booking-card {
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #f15d30 0%, #ff8c42 100%);
+            padding: 30px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .price-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .price-amount {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .price-amount span {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .total-price {
+            font-size: 15px;
+            opacity: 0.95;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .booking-form {
+            padding: 30px;
+        }
+
+        .booking-form .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .booking-form .btn-primary {
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .booking-form .btn-primary:hover {
+            background: #d14a23;
+            transform: translateY(-2px);
+            box-shadow: 0px 10px 20px rgba(241, 93, 48, 0.3);
+        }
+
+        .booking-form .btn-outline-primary {
+            border: 2px solid #f15d30;
+            color: #f15d30;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .booking-form .btn-outline-primary:hover {
+            background: #f15d30;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            padding: 20px 30px;
+            background: #f9fafb;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .contact-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-list li {
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .contact-list li i {
+            color: #f15d30;
+            margin-right: 10px;
+            width: 18px;
+            text-align: center;
+        }
+
+        .contact-list li a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-list li a:hover {
+            color: #f15d30;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+
+        .info-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f15d30;
+        }
+
+        .info-card h4 i {
+            color: #f15d30;
+            margin-right: 8px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .info-list li {
+            padding: 12px 0;
+            font-size: 14px;
+            color: #666;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li i {
+            color: #f15d30;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* Rating Card */
+        .rating-card {
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+
+        .rating-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f15d30;
+        }
+
+        .overall-rating {
+            text-align: center;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .overall-rating .rating-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #f15d30;
+            display: block;
+            line-height: 1;
+        }
+
+        .overall-rating .rating-stars {
+            margin: 10px 0;
+        }
+
+        .overall-rating .rating-stars i {
+            color: #ffc107;
+            font-size: 20px;
+            margin: 0 2px;
+        }
+
+        .overall-rating .rating-count {
+            font-size: 13px;
+            color: #999;
+            margin: 0;
+        }
+
+        .rating-breakdown .rating-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .rating-breakdown .rating-item span:first-child {
+            width: 100px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .rating-breakdown .rating-item span:last-child {
+            width: 40px;
+            text-align: right;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .rating-breakdown .rating-bar {
+            flex: 1;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 0 15px;
+            overflow: hidden;
+        }
+
+        .rating-breakdown .rating-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f15d30 0%, #ff8c42 100%);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+
+        /* Similar Packages Section */
+        .similar-packages-section {
+            background: #f9fafb;
+            padding: 80px 0;
+        }
+
+        .similar-packages-section .project-wrap.hotel {
+            transition: all 0.3s ease;
+        }
+
+        .similar-packages-section .project-wrap.hotel:hover {
+            transform: translateY(-10px);
+        }
+
+        .similar-packages-section .project-wrap.hotel .img {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .similar-packages-section .project-wrap.hotel .img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 100%);
+            z-index: 1;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 991.98px) {
+            .resort-gallery .main-image img {
+                height: 350px;
+            }
+
+            .price-amount {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .resort-gallery .main-image img {
+                height: 250px;
+            }
+
+            .resort-gallery .thumbnail-img {
+                height: 80px;
+            }
+
+            .detail-card .card-body {
+                padding: 20px;
+            }
+
+            .meal-item {
+                margin-bottom: 15px;
+            }
+
+            .inclusion-box {
+                margin-bottom: 15px;
+            }
+
+            .booking-form {
+                padding: 20px;
+            }
+
+            .price-amount {
+                font-size: 32px;
+            }
+        }
+
+        /* Animation Classes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ftco-animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }

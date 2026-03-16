@@ -1,0 +1,34 @@
+﻿@model karnel_travel_guide.Models.Messages
+@{
+    ViewData["Title"] = "Message Detail";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/detail-style.css">
+}
+
+<h1>Message Detail</h1>
+<div>
+    <h4>Message</h4>
+    <hr />
+    <dl class="row">
+        <dt>Name</dt>
+        <dd>@Html.DisplayFor(m => m.Name)</dd>
+
+        <dt>Email</dt>
+        <dd>@Html.DisplayFor(m => m.Email)</dd>
+
+        <dt>Subject</dt>
+        <dd>@Html.DisplayFor(m => m.Subject)</dd>
+
+        <dt>Message</dt>
+        <dd>@Html.DisplayFor(m => m.MessageText)</dd>
+
+        <dt>Created At</dt>
+        <dd>@Html.DisplayFor(m => m.CreatedAt)</dd>
+
+    </dl>
+</div>
+<div>
+    <a asp-action="Message_List">Back to List</a>
+</div>

@@ -1,0 +1,150 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    @RenderSection("Styles", required: false)
+    <link rel="stylesheet" href="~/AdminPanel/style.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">📊</div>
+            <div class="logo-text">Datta Able</div>
+        </div>
+        <!-- Close Button (Mobile Only) -->
+        <div class="sidebar-close" id="sidebarClose">
+            <i class="fas fa-times"></i>
+        </div>
+        <!-- Navigation Sections -->
+        <a asp-controller="Admin" asp-action="Index" class="nav-link" style="text-decoration:none; color:inherit;">
+            <div class="nav-item @(currentController == "Admin" && currentAction == "Index" ? "active" : "")">
+                <div class="nav-icon">🏠</div>
+                <span>Dashboard</span>
+            </div>
+        </a>
+
+        <a asp-controller="Admin" asp-action="Destination_List" class="nav-link" style="text-decoration:none; color:inherit;">
+            <div class="nav-item @(currentController == "Admin" && currentAction == "Destination_List" ? "active" : "")">
+                <div class="nav-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <span>Destinations</span>
+                <span class="nav-toggle">▶</span>
+            </div>
+        </a>
+
+        <a asp-controller="Admin" asp-action="Hotel_List" class="nav-link" style="text-decoration:none; color:inherit;">
+            <div class="nav-item @(currentController == "Admin" && currentAction == "Hotel_List" ? "active" : "")">
+                <div class="nav-icon"><i class="fas fa-building"></i></div>
+                <span>Hotels</span>
+            </div>
+        </a>
+
+        <a asp-controller="Admin" asp-action="Restaurant_List" class="nav-link" style="text-decoration:none; color:inherit;">
+            <div class="nav-item @(currentController == "Admin" && currentAction == "Restaurant_List" ? "active" : "")">
+                <div class="nav-icon"><i class="fas fa-utensils"></i></div>
+                <span>Restaurants</span>
+                <span class="nav-toggle">▶</span>
+            </div>
+        </a>
+
+        <a asp-controller="Admin" asp-action="Resort_List" class="nav-link" style="text-decoration:none; color:inherit;">
+            <div class="nav-item @(currentController == "Admin" && currentAction == "Resort_List" ? "active" : "")">
+                <div class="nav-icon"><i class="fas fa-umbrella-beach"></i></div>
+                <span>Resorts</span>
+                <span class="nav-toggle">▶</span>
+            </div>
+        </a>
+
+        <a asp-controller="Admin" asp-action="User_List" class="nav-link" style="text-decoration:none; color:inherit;">
+            <div class="nav-item @(currentController == "Admin" && currentAction == "User_List" ? "active" : "")">
+                <div class="nav-icon"><i class="fas fa-users"></i></div> <!-- Users icon -->
+                <span>Users</span>
+                <span class="nav-toggle">▶</span>
+            </div>
+        </a>
+
+        <a asp-controller="Admin" asp-action="Message_List" class="nav-link" style="text-decoration:none; color:inherit;">
+            <div class="nav-item @(currentController == "Admin" && currentAction == "Message_List" ? "active" : "")">
+                <div class="nav-icon"><i class="fas fa-envelope"></i></div>
+                <span>Messages</span>
+                <span class="nav-toggle">▶</span>
+            </div>
+        </a>
+
+        <a asp-controller="Home" asp-action="Index" style="text-decoration:none; color:inherit;">
+            <div class="nav-item @(currentController == "Home" && currentAction == "Index" ? "active" : "")">
+                <div class="nav-icon"><i class="fas fa-globe"></i></div>
+                <span>Visit Site</span>
+            </div>
+        </a>
+
+        <a style="text-decoration:none; text-transform:none; letter-spacing:normal;"
+           href="@Url.Action("Logout", "Account")">
+            <div class="nav-item">
+                <div class="nav-icon"><i class="fas fa-sign-out-alt"></i></div>
+                <span>Logout</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="admin-header">
+            <div class="admin-header-left">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </div>
+                    <h1 class="admin-header-title">Dashboard</h1>
+                    <span class="admin-header-subtitle">/ Admin Panel</span>
+                </div>
+                <div class="admin-header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+            </div>
+            <div class="admin-header-right">
+                <div class="admin-header-icon" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="admin-header-icon" title="Profile">
+                    <i class="fas fa-user"></i>
+                </div>
+                <a style="text-decoration:none; text-transform:none; letter-spacing:normal;"
+                   href="@Url.Action("Logout", "Account")"
+                   class="logout-btn">
+                    <i class="fas fa-sign-out-alt" style="color:white;"></i>
+                    <span style="color:white;">Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="container">
+        @RenderBody()
+
+        </div>
+            <!-- Footer -->
+            <div class="admin-footer">
+                <p>
+                    <i class="fas fa-chart-line"></i> Admin Dashboard v1.0 | Data updated in real-time | Last refresh:
+                    <span id="lastUpdate">--:--:--</span>
+                </p>
+            </div>
+    </div>
+
+    <script src="~/AdminPanel/script.js"></script>
+        @RenderSection("Scripts", required: false)
+
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+﻿@model karnel_travel_guide.Models.Restaurant
+
+@{
+    ViewData["Title"] = "Restaurant_Detail";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/AdminPanel/detail-style.css">
+}
+
+<h1>Restaurant Detail</h1>
+
+<div class="detail-container">
+    <hr />
+
+    <dl class="row">
+
+        <dt class="col-sm-3">Restaurant Name</dt>
+        <dd class="col-sm-9">@Model.Restaurant_Name</dd>
+
+        <dt class="col-sm-3">Cuisine Type</dt>
+        <dd class="col-sm-9">@Model.CuisineType</dd>
+
+        <dt class="col-sm-3">Location</dt>
+        <dd class="col-sm-9">@Model.Location</dd>
+
+        <dt class="col-sm-3">Opening Hours</dt>
+        <dd class="col-sm-9">
+            @Model.OpeningTime - @Model.ClosingTime
+        </dd>
+
+        <dt class="col-sm-3">
+            Rating (0-5)
+        </dt>
+        <dd class="col-sm-9">@Model.Rating.ToString("0.##") ⭐</dd>
+
+        <dt class="col-sm-3">Categories</dt>
+        <dd class="col-sm-9">
+            @Model.MenuCategories?.Count
+        </dd>
+
+        <dt class="col-sm-3">Total Menu Items</dt>
+        <dd class="col-sm-9">
+            @Model.MenuCategories?.Sum(c => c.MenuItems.Count)
+        </dd>
+
+        <dt class="col-sm-3">Restaurant_Image</dt>
+        <dd class="col-sm-9">
+            @if (!string.IsNullOrEmpty(Model.Restaurant_Image_Url))
+            {
+                <div class="restaurant-image-wrapper">
+                    <img src="@Model.Restaurant_Image_Url"
+                         alt="@Model.Restaurant_Name"
+                         width="300"
+                         height="200"
+                         style="object-fit:cover; border-radius:10px;" />
+                </div>
+            }
+            else
+            {
+                <span>No Image Available</span>
+            }
+        </dd>
+        <dt class="col-sm-3">Created At</dt>
+        <dd class="col-sm-9">
+            @Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")
+        </dd>
+
+        <dt class="col-sm-3">Last Updated</dt>
+        <dd class="col-sm-9">
+            @Model.UpdatedAt.ToString("dd MMM yyyy hh:mm tt")
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Restaurant_Edit" asp-route-id="@Model.RestaurantId" class="btn btn-primary">Edit</a> |
+    <a asp-action="Restaurant_List" class="btn btn-secondary">Back to List</a>
+</div>
